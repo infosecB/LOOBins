@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LOOBinCard from '../components/LOOBinCard.astro';
 import { getCollection } from 'astro:content';
-import { filterUrl, loobinTactics, tacticColor, tacticOrder, url } from '../utils/helpers';
+import { filterUrl, loobinTactics, tacticOrder, url } from '../utils/helpers';
 
 const loobins = await getCollection('loobins');
 const useCaseCount = loobins.reduce((sum, l) => sum + l.data.example_use_cases.length, 0);
@@ -16,11 +16,9 @@ const tactics = tacticOrder
 ---
 
 <BaseLayout title="Home">
-  <section class="max-w-2xl mx-auto text-center pt-10 pb-16 sm:pt-16 sm:pb-20">
-    <img src={url('/loobins.png')} alt="" class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-6" />
-    <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mb-3">LOOBins</h1>
-    <p class="text-lg text-text-primary mb-2">Living Off the Orchard: macOS Binaries</p>
-    <p class="text-text-secondary mb-8">
+  <section class="max-w-2xl pt-6 pb-14 sm:pt-10 sm:pb-16">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-3">Living Off the Orchard: macOS Binaries</h1>
+    <p class="text-text-secondary text-lg mb-8">
       A curated list of macOS built-in binaries that can be used by threat actors for post-exploitation activities.
     </p>
 
@@ -53,21 +51,20 @@ const tactics = tacticOrder
       <h2 class="text-xl font-semibold tracking-tight">Recently Added</h2>
       <a href={url('/binaries/?sort=newest')} class="text-sm text-text-secondary hover:text-text-primary transition-colors">View newest &rarr;</a>
     </div>
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
       {recent.map((loobin) => <LOOBinCard loobin={loobin} />)}
     </div>
   </section>
 
   <section class="pb-16">
     <h2 class="text-xl font-semibold tracking-tight mb-5">Browse by Tactic</h2>
-    <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
       {tactics.map((t) => (
         <li>
           <a
             href={filterUrl('tactic', t.name)}
-            class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg border border-border bg-surface-light/60 text-sm hover:border-text-secondary/40 hover:bg-surface-light transition-colors"
+            class="flex items-baseline gap-3 py-2.5 border-t border-border hover:text-leaf transition-colors"
           >
-            <span class={`w-2 h-2 rounded-full ${tacticColor(t.name)}`} aria-hidden="true"></span>
             <span class="flex-1">{t.name}</span>
             <span class="text-text-secondary tabular-nums">{t.count}</span>
           </a>

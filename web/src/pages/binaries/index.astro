@@ -10,7 +10,6 @@ import {
   loobinTactics,
   loobinTags,
   slugify,
-  tacticColor,
   tacticOrder,
   url,
 } from '../../utils/helpers';
@@ -56,7 +55,7 @@ const viewBtn = 'p-2 text-text-secondary hover:text-text-primary aria-pressed:bg
     </a>
   </div>
 
-  <div id="binary-filters" class="bg-surface-light/80 border border-border rounded-lg p-4 mb-6 space-y-4" data-pagefind-ignore>
+  <div id="binary-filters" class="mb-6 space-y-4" data-pagefind-ignore>
     <div class="flex flex-col sm:flex-row gap-3">
       <label class="relative flex-1">
         <span class="sr-only">Filter binaries</span>
@@ -99,7 +98,7 @@ const viewBtn = 'p-2 text-text-secondary hover:text-text-primary aria-pressed:bg
     </div>
 
     <div>
-      <div class="text-xs uppercase tracking-wide text-text-secondary mb-2">Tactics</div>
+      <div class="text-sm text-text-secondary mb-2">Tactics</div>
       <div class="flex flex-wrap gap-2">
         {tactics.map((t) => (
           <button
@@ -111,7 +110,6 @@ const viewBtn = 'p-2 text-text-secondary hover:text-text-primary aria-pressed:bg
             data-off-class={chipOff}
             aria-pressed="false"
           >
-            <span class={`w-1.5 h-1.5 rounded-full ${tacticColor(t)}`} aria-hidden="true"></span>
             {t}
             <span class="opacity-70">{tacticCounts.get(t)}</span>
           </button>
@@ -120,8 +118,8 @@ const viewBtn = 'p-2 text-text-secondary hover:text-text-primary aria-pressed:bg
     </div>
 
     <details id="tag-facets">
-      <summary class="cursor-pointer text-xs uppercase tracking-wide text-text-secondary hover:text-text-primary select-none">
-        Tags <span id="tag-selected-count" class="normal-case text-leaf"></span>
+      <summary class="cursor-pointer text-sm text-text-secondary hover:text-text-primary select-none">
+        Tags <span id="tag-selected-count" class="text-leaf"></span>
       </summary>
       <div class="flex flex-wrap gap-2 mt-2 max-h-48 overflow-y-auto">
         {tags.map(([t, n]) => (
@@ -151,7 +149,7 @@ const viewBtn = 'p-2 text-text-secondary hover:text-text-primary aria-pressed:bg
     </div>
   </div>
 
-  <div id="binary-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  <div id="binary-grid" class="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
     {sorted.map(({ loobin, tactics, tags }) => (
       <LOOBinCard
         loobin={loobin}
@@ -174,7 +172,7 @@ const viewBtn = 'p-2 text-text-secondary hover:text-text-primary aria-pressed:bg
   <!-- Same entries as the grid; the script keeps both in sync, so the table is excluded from the search index. -->
   <div id="binary-table" class="overflow-x-auto border border-border rounded-lg" data-pagefind-ignore hidden>
     <table class="w-full min-w-[56rem] text-sm text-left">
-      <thead class="bg-surface-light text-xs uppercase tracking-wide text-text-secondary">
+      <thead class="bg-surface-light text-text-secondary">
         <tr>
           <th scope="col" class="px-4 py-3 font-medium whitespace-nowrap sticky left-0 bg-surface-light">Name</th>
           <th scope="col" class="px-4 py-3 font-medium whitespace-nowrap">Description</th>

@@ -5,7 +5,7 @@
 
 @theme {
   --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Leaf is the single accent, reserved for links and interactive state. Pollen marks "new". */
   --color-leaf: #6fd49b;
@@ -25,13 +25,6 @@
 
   body {
     background-color: var(--color-surface);
-    /* Orchard rows: dots in a staggered lattice, like trees planted in offset rows. */
-    background-image:
-      radial-gradient(circle, rgb(130 142 160 / 0.12) 1.25px, transparent 1.75px),
-      radial-gradient(circle, rgb(130 142 160 / 0.12) 1.25px, transparent 1.75px);
-    background-size: 36px 36px;
-    background-position: 0 0, 18px 18px;
-    background-attachment: fixed;
   }
 
   ::selection {
