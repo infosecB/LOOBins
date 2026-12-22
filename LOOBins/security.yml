@@ -9,6 +9,8 @@ example_use_cases:
     code: sudo security dump-keychain -d login.keychain
     tactics:
       - Credential Access
+    techniques:
+      - T1555.001
     tags:
       - bash
   - name: Retrieve Chrome's "Chrome Safe Storage" password manager secret
@@ -16,6 +18,8 @@ example_use_cases:
     code: security find-generic-password -w -s "Chrome Safe Storage"
     tactics:
       - Credential Access
+    techniques:
+      - T1555.001
     tags:
       - bash
       - chrome
@@ -23,7 +27,9 @@ example_use_cases:
     description: This command will add a certificate to the keychain.
     code: security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain bad_cert.crt
     tactics:
-      - Defense Evasion
+      - Defense Impairment
+    techniques:
+      - T1553.004
     tags:
       - bash
       - certificate 
@@ -39,7 +45,7 @@ detections:
   - name: "Elastic: Keychain Password Retrieval via Command Line"
     url: https://github.com/elastic/detection-rules/blob/main/rules/macos/credential_access_keychain_pwd_retrieval_security_cmd.toml
   - name: "Jamf Protect: Detect Keychain dumping using security"
-    url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/keychain_dumped
+    url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/keychain_dumped.yaml
 resources:
   - name: Using the OS X Keychain to store and retrieve passwords
     url: https://www.netmeister.org/blog/keychain-passwords.html

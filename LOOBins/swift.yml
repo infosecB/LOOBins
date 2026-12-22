@@ -9,8 +9,9 @@ example_use_cases:
     code: swift mycode.swift
     tactics:    
       - Execution
+    techniques:
+      - T1059
     tags:  
-      - swift  
       - repl
       - bash
       - zsh
@@ -19,9 +20,10 @@ example_use_cases:
     code: echo 'print("loobins")' | swift -
     tactics:    
       - Execution
-      - Defense Evasion
+      - Stealth
+    techniques:
+      - T1059
     tags:  
-      - swift  
       - repl
       - bash
       - zsh
@@ -30,9 +32,10 @@ example_use_cases:
     code: "swift -e 'import Foundation; let process = Process(); process.executableURL = URL(fileURLWithPath:\"/bin/bash\"); process.arguments = [\"-c\", \"ls -alh\"]; let stdout = Pipe(); let stderr = Pipe(); process.standardOutput = stdout; process.standardError = stderr; try process.run(); print(String(decoding: stdout.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)); print(String(decoding: stderr.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self));'"
     tactics:    
       - Execution
-      - Defense Evasion
+      - Stealth
+    techniques:
+      - T1059
     tags:  
-      - swift  
       - repl
       - bash
       - zsh
@@ -42,7 +45,7 @@ detections:
   - name: Process & Command Line Argument Detection (process contains swift)
     url: N/A
   - name: "Jamf Protect: Detect arbitrary code execution using a swift one-liner"
-    url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/swift_oneline_command_execution
+    url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/swift_oneline_command_execution.yaml
 resources:
   - name: 'Introduction to the Swift REPL'
     url: https://developer.apple.com/swift/blog/?id=18

@@ -32,32 +32,26 @@ export function formatDate(date: Date): string {
   return date.toISOString().split('T')[0];
 }
 
-// Shades are chosen so white badge text meets WCAG AA (>= 4.5:1).
-const tacticColors: Record<string, string> = {
-  'Reconnaissance': 'bg-blue-600',
-  'Resource Development': 'bg-indigo-600',
-  'Initial Access': 'bg-violet-600',
-  'Execution': 'bg-red-600',
-  'Persistence': 'bg-orange-700',
-  'Privilege Escalation': 'bg-amber-700',
-  'Defense Evasion': 'bg-yellow-700',
-  'Credential Access': 'bg-lime-700',
-  'Discovery': 'bg-green-700',
-  'Lateral Movement': 'bg-emerald-700',
-  'Collection': 'bg-teal-700',
-  'Exfiltration': 'bg-cyan-700',
-  'Command and Control': 'bg-sky-700',
-  'Impact': 'bg-rose-600',
-};
-
 // Tactics in ATT&CK kill-chain order.
-export const tacticOrder = Object.keys(tacticColors);
+export const tacticOrder = [
+  'Reconnaissance',
+  'Resource Development',
+  'Initial Access',
+  'Execution',
+  'Persistence',
+  'Privilege Escalation',
+  'Stealth',
+  'Defense Impairment',
+  'Credential Access',
+  'Discovery',
+  'Lateral Movement',
+  'Collection',
+  'Exfiltration',
+  'Command and Control',
+  'Impact',
+];
 
 export function loobinTactics(loobin: any): string[] {
   const tactics = new Set<string>(loobin.data.example_use_cases.flatMap((uc: any) => uc.tactics ?? []));
   return tacticOrder.filter((t) => tactics.has(t));
-}
-
-export function tacticColor(tactic: string): string {
-  return tacticColors[tactic] ?? 'bg-slate-600';
 }

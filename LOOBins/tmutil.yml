@@ -9,6 +9,8 @@ example_use_cases:
   code: tmutil disable
   tactics:
   - Impact
+  techniques:
+  - T1490
   tags:
   - backup
 - name: Delete a backup
@@ -16,6 +18,8 @@ example_use_cases:
   code: tmutil delete /path/to/backup
   tactics:
   - Impact
+  techniques:
+  - T1490
   tags:
   - delete
 - name: Restore a backup
@@ -23,6 +27,8 @@ example_use_cases:
   code: tmutil restore /path/to/backup
   tactics:
   - Collection
+  techniques:
+  - T1005
   tags:
   - restore
 - name: Tamper with system logs
@@ -49,14 +55,14 @@ example_use_cases:
   description: An adversary could exclude a path from Time Machine backups to prevent certain files from being backed up.
   code: tmutil addexclusion /path/to/exclude
   tactics:
-  - Defense Evasion
+  - Stealth
   tags:
   - backup
 paths:
 - /usr/bin/tmutil
 detections:
 - name: "Jamf Protect: Detect the deletion of localsnapshots"
-  url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/tmutil_activity
+  url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/tmutil_activity.yaml
 - name: "Sigma: Time Machine Backup Deletion Attempt Via Tmutil - MacOS"
   url: https://github.com/SigmaHQ/sigma/blob/master/rules/macos/process_creation/proc_creation_macos_tmutil_delete_backup.yml
 - name: "Sigma: Time Machine Backup Disabled Via Tmutil - MacOS"

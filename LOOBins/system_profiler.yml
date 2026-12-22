@@ -9,6 +9,8 @@ example_use_cases:
     code: system_profiler -listDataTypes
     tactics:
       - Discovery
+    techniques:
+      - T1082
     tags:
       - bash
       - zsh
@@ -17,6 +19,8 @@ example_use_cases:
     code: system_profiler SPHardwareDataType
     tactics:
       - Discovery
+    techniques:
+      - T1082
     tags:
       - bash
       - zsh
@@ -25,6 +29,8 @@ example_use_cases:
     code: system_profiler SPSoftwareDataType
     tactics:
       - Discovery
+    techniques:
+      - T1082
     tags:
       - bash
       - zsh
@@ -33,6 +39,8 @@ example_use_cases:
     code: system_profiler SPDeveloperToolsDataType
     tactics:
       - Discovery
+    techniques:
+      - T1518
     tags:
       - bash
       - zsh
@@ -41,6 +49,8 @@ example_use_cases:
     code: system_profiler SPPowerDataType
     tactics:
       - Discovery
+    techniques:
+      - T1082
     tags:
       - bash
       - zsh
@@ -50,7 +60,7 @@ detections:
   - name: System Information Discovery Using System_Profiler
     url: https://github.com/SigmaHQ/sigma/blob/master/rules/macos/process_creation/proc_creation_macos_system_profiler_discovery.yml
   - name: "Jamf Protect: Detect system_profiler activity that gathers system information"
-    url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/system_profiler_activity
+    url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/system_profiler_activity.yaml
 resources:
   - name: "macOS/binaries/system_profiler"
     url: https://macosbin.com/bin/system_profiler

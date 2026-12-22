@@ -9,36 +9,40 @@ example_use_cases:
   code: xattr -d com.apple.quarantine FILE
   tactics:
   - Execution
-  - Defense Evasion
+  - Defense Impairment
+  techniques:
+  - T1553.001
   tags:
-  - xattr
   - quarantine
 - name: Bypass Gatekeeper via xattr
   description: Use xattr to remove quarantine extended attribute from multiple files or directories.
   code: xattr -d -r com.apple.quarantine *
   tactics:
   - Execution
-  - Defense Evasion
+  - Defense Impairment
+  techniques:
+  - T1553.001
   tags:
-  - xattr
   - quarantine
 - name: Clear extended attributes from a file via xattr
   description: Use xattr -c to clear a file's extended attributes. This removes com.apple.quarantine when present without naming it, so the command line does not contain the string com.apple.quarantine. AMOS ran this form on a dropped payload before executing it.
   code: xattr -c FILE
   tactics:
   - Execution
-  - Defense Evasion
+  - Defense Impairment
+  techniques:
+  - T1553.001
   tags:
-  - xattr
   - quarantine
 - name: Recursively clear extended attributes via xattr
   description: Use xattr -cr to clear extended attributes, including com.apple.quarantine, across an app bundle or directory tree. Seen in MacSync and CrashStealer infections.
   code: xattr -cr DIRECTORY
   tactics:
   - Execution
-  - Defense Evasion
+  - Defense Impairment
+  techniques:
+  - T1553.001
   tags:
-  - xattr
   - quarantine
 paths:
 - /usr/bin/xattr
@@ -46,7 +50,7 @@ detections:
 - name: Gatekeeper Bypass via Xattr
   url: https://github.com/SigmaHQ/sigma/blob/master/rules/macos/process_creation/proc_creation_macos_xattr_gatekeeper_bypass.yml
 - name: "Jamf Protect: Detect activity related to xattr and extended attributes"
-  url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/xattr_extended_attributes_activity
+  url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/xattr_extended_attributes_activity.yaml
 resources:
 - name: 'Threat Hunting the macOS edition Megan Carney (Report)'
   url: https://megancarney.com/presentations/ExternalReport_ThreatHuntingMacOS.pdf
