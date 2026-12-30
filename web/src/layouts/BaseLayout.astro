@@ -15,7 +15,8 @@ interface Props {
 const { title, description = 'LOOBins - Living Off the Orchard: macOS Binaries', type = 'website', markdownPath } = Astro.props;
 const fullTitle = `${title} | LOOBins`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(url('/loobins.png'), Astro.site);
+// Opaque version of the logo: social sites fill a transparent image with white.
+const ogImage = new URL(url('/loobins-social.png'), Astro.site);
 ---
 
 <!doctype html>
