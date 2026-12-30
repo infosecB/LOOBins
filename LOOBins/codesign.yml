@@ -13,13 +13,29 @@ example_use_cases:
       - T1553.002
     tags:
       - oneliner
+  - name: Re-sign a copied app under a new code identity
+    description: Placing a copy of an executable in a new app bundle and signing it ad hoc with a chosen identifier gives the copy a code identity of its own. macOS then tracks privacy (TCC) grants against the copy instead of the original app, and because each host signs its own copy, the file hash differs on every victim. RPG Stealer contains this command to turn a copy of its agent into a helper app for collecting Apple Notes. Jamf assessed that purpose from the code and did not see the helper run.
+    code: codesign --force --sign - --identifier <IDENTIFIER> <HELPER>.app
+    tactics:
+      - Defense Impairment
+    techniques:
+      - T1553.002
+    tags:
+      - oneliner
+      - application
+      - permissions
+      - rpg-stealer
 paths:
   - /usr/bin/codesign
 detections:
   - name: "Jamf Protect: Detect ad-hoc codesigning activity"
     url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/adhoc_codesigning.yaml
+  - name: "Command line argument detection: codesign executed with --identifier and an ad hoc signature (--sign - or -s -) on a Mac that isn't used for development, or by a parent process that isn't a build tool"
+    url: N/A
 resources:
   - name: "When Apple Admits macOS Malware Is A Problem – It’s Time To Take Notice"
     url: https://www.sentinelone.com/blog/when-apple-admits-macos-malware-is-a-problem-its-time-to-take-notice/
   - name: "codesign man page"
     url: https://ss64.com/mac/codesign.html
+  - name: 'Jamf Threat Labs: RPG Stealer, a signed macOS stealer and RAT posing as a Chrome updater'
+    url: https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/

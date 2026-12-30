@@ -20,11 +20,22 @@ example_use_cases:
   - Execution
   techniques:
   - T1105
+- name: Start a background copy of an app with arguments
+  description: The -n flag starts a new instance even if the app is already running, -g keeps it from coming to the foreground, and everything after --args is passed to the app. Malware can use this to run a second copy of itself as a separate worker without drawing the user's attention. RPG Stealer contains this command to start its re-signed helper app with an Apple Notes collection flag. Jamf did not see the helper run.
+  code: open -n -g <HELPER>.app --args <ARGUMENTS>
+  tactics:
+  - Execution
+  tags:
+  - oneliner
+  - application
+  - rpg-stealer
 paths:
 - /usr/bin/open
 detections:
-- name: No detections at time of publishing
+- name: "Command line argument detection: open executed with -n, -g and --args, especially when the app is outside /Applications or the parent process isn't an interactive shell"
   url: N/A
 resources:
 - name: The macOS open Command
   url: https://scriptingosx.com/2017/02/the-macos-open-command/
+- name: 'Jamf Threat Labs: RPG Stealer, a signed macOS stealer and RAT posing as a Chrome updater'
+  url: https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/
