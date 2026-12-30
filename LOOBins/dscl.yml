@@ -163,13 +163,34 @@ example_use_cases:
     - Persistence  
     techniques:
     - T1136.001
+  - name: Check whether a captured password is valid
+    description: The authonly verb authenticates a user against the directory node and reports whether the password is correct, without opening a login session. Infostealers run it straight after a fake password dialog so that only a working password is kept, and prompt again if it fails. LawfulRAT checks the password from its fake Software Update prompt with dscl and an authentication argument, and gives up after three wrong entries (Jamf did not publish the exact command line). The command below is the usual form. It requires only user-level code execution, and the password is visible in the process arguments.
+    code: dscl . -authonly $USERNAME $PASSWORD
+    tactics:
+    - Credential Access
+    techniques:
+    - T1110.001
+    tags:
+    - password
+    - authentication
+    - lawfulrat
 paths:
   - /usr/bin/dscl
 detections:
   - name: "Jamf Protect: Detect user account creation with dscl"
     url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/user_created_by_dscl.yaml
+  - name: "Anvilogic: Password Validation Check via DSCL from Uncommon Process - macOS"
+    url: https://github.com/anvilogic-forge/armory/blob/main/detections/endpoint/password_validation_check_via_dscl_from_uncommon_process-macos/password_validation_check_via_dscl_from_uncommon_process-macos-splunk-edr.yml
+  - name: "Command line argument detection: dscl executed with authonly or -authonly, especially when its parent also launched osascript with display dialog. Some MDM and identity tools validate passwords this way, so baseline them first."
+    url: N/A
 resources:
   - name: 'MacOS Red Teaming - HackTricks'
     url: https://book.hacktricks.wiki/en/macos-hardening/macos-red-teaming/index.html
   - name: 'MITRE ATT&CK T1136.001 Create Account: Local Account'
     url: https://attack.mitre.org/techniques/T1136/001/
+  - name: 'North Pole Security: Block dscl Password Validation'
+    url: https://northpole.security/cookbook/block-dscl-authonly
+  - name: 'dscl man page'
+    url: https://leancrew.com/all-this/man/man1/dscl.html
+  - name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
+    url: https://www.jamf.com/blog/lawfulrat-macos-rat/

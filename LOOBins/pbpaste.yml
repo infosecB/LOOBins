@@ -15,6 +15,7 @@ example_use_cases:
   tags:
   - bash
   - oneliner
+  - lawfulrat
 paths:
 - /usr/bin/pbpaste
 detections:
@@ -25,3 +26,5 @@ resources:
   url: https://medium.com/@NullByteWht/hacking-macos-how-to-dump-1password-keepassx-lastpass-passwords-in-plaintext-723c5b1c311b
 - name: 'Living-off-the-Land: Exploring macOS LOOBins and Crafting Detection Rules - pbpaste'
   url: https://danielcortez.substack.com/p/living-off-the-land-exploring-macos-b65
+- name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
+  url: https://www.jamf.com/blog/lawfulrat-macos-rat/

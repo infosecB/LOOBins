@@ -33,6 +33,16 @@ example_use_cases:
       - T1070
     tags:
       - clipboard
+  - name: Replace a copied cryptocurrency address to redirect a payment
+    description: Clipper malware watches the clipboard, usually by polling pbpaste, and when the copied text looks like a cryptocurrency address it writes an attacker-controlled address back with pbcopy. A victim who then pastes into a wallet sends the payment to the attacker. LawfulRAT does this for Bitcoin, Ethereum, Solana and Tron addresses. The command below shows the overwrite step. It requires only user-level code execution.
+    code: printf '%s' '<ATTACKER_WALLET_ADDRESS>' | pbcopy
+    tactics:
+      - Impact
+    techniques:
+      - T1565.002
+    tags:
+      - clipboard
+      - lawfulrat
 paths:
   - /usr/bin/pbcopy
 detections:
@@ -51,3 +61,7 @@ resources:
     url: https://github.com/redcanaryco/atomic-red-team/blob/master/atomics/T1115/T1115.md
   - name: "SentinelOne: 7 Kinds of Data Malware Steals from macOS Users (Pasteboard Contents)"
     url: https://www.sentinelone.com/blog/session-cookies-keychains-ssh-keys-and-more-7-kinds-of-data-malware-steals-from-macos-users/
+  - name: "MITRE ATT&CK T1565.002: Transmitted Data Manipulation"
+    url: https://attack.mitre.org/techniques/T1565/002/
+  - name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
+    url: https://www.jamf.com/blog/lawfulrat-macos-rat/

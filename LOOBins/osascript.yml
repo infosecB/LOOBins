@@ -28,7 +28,7 @@ example_use_cases:
       - system-info
       - oneliner
   - name: Use the osascript binary to prompt the user for credentials
-    description: osascript can be used to generate a dialogue box and request the user to enter the keychain password.
+    description: osascript can be used to generate a dialogue box and request the user to enter the keychain password. The same dialog can carry any pretext. LawfulRAT poses as Software Update to ask for the login password, and as Ledger Live or Trezor Suite to ask for a hardware wallet recovery phrase.
     code: osascript -e 'set popup to display dialog "Keychain Access wants to use the login keychain" & return & return & "Please enter the keychain password" & return default answer "" with icon file "System:Library:CoreServices:CoreTypes.bundle:Contents:Resources:FileVaultIcon.icns" with title "Authentication Needed" with hidden answer'
     tactics:
       - Credential Access
@@ -37,6 +37,7 @@ example_use_cases:
     tags:
       - oneliner
       - prompt
+      - lawfulrat
   - name: Use the osascript binary to execute a JXA (JavaScript for Automation) file.
     description: JXA is often used by red teams (and potentially attackers) as a macOS payload, as JXA is native to macOS and can access various internal macOS APIs (such as Cocoa, Foundation, OSAKit, etc.). The osascript binary can be used to execute JXA payloads by simply running "osascript [file.js]" but some malware or offensive tools may also use "osascript -l JavaScript [file.js]".
     code: echo "ObjC.import('Cocoa');\nObjC.import('stdlib');\nvar currentApp = Application.currentApplication();\ncurrentApp.includeStandardAdditions = true;\ncurrentApp.doShellScript('open -a Calculator.app');" > calc.js && osascript -l JavaScript calc.js
@@ -110,6 +111,21 @@ example_use_cases:
       - eppc
       - finder
       - oneliner
+  - name: Copy TCC-protected files by having Finder duplicate them
+    description: Finder has broader file access than a newly installed application, so malware can ask it over Apple Events to copy files that TCC would stop the malware from reading itself, such as the Messages and Notes databases or Safari cookies, into a staging directory. LawfulRAT builds this script for each protected file and runs it with osascript; the command below is a one-line equivalent. Jamf reports that it no longer succeeds on recent macOS releases, and that LawfulRAT's version fails silently because its error handler is empty.
+    code: osascript -e 'tell application "Finder" to duplicate (POSIX file "/Users/<USER>/Library/Messages/chat.db" as alias) to (POSIX file "<STAGING_DIR>" as alias) with replacing'
+    tactics:
+      - Collection
+      - Privilege Escalation
+    techniques:
+      - T1005
+      - T1548.006
+    tags:
+      - finder
+      - files
+      - staging
+      - oneliner
+      - lawfulrat
 paths:
   - /usr/bin/osascript
 detections:
@@ -125,11 +141,15 @@ detections:
     url: N/A
   - name: "Command Line Argument Detection: osascript executions containing eppc:// arguments or base64 --decode commands originating from GUI applications"
     url: N/A
+  - name: "Command Line Argument Detection: osascript executions that tell Finder to duplicate a POSIX file from a TCC-protected location (for example ~/Library/Messages, the Notes group container or the Safari container)"
+    url: N/A
 resources:
   - name: 'Using macOS Internals for Post Exploitation'
     url: https://medium.com/red-teaming-with-a-blue-team-mentality/using-macos-internals-for-post-exploitation-b5faaa11e121
   - name: 'Bad Apples: Weaponizing Native macOS Primitives for Movement and Execution'
     url: https://blog.talosintelligence.com/bad-apples-weaponizing-native-macos-primitives-for-movement-and-execution/
+  - name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
+    url: https://www.jamf.com/blog/lawfulrat-macos-rat/
 acknowledgements:
   - William Gibson (Cisco Talos, Remote Apple Events use cases)
   - Ryan Conry (Cisco Talos, SSH execution, SMB mount, and Finder comment use cases)

@@ -11,10 +11,22 @@ example_use_cases:
       - Persistence
     tags:
       - bash
+  - name: Start a detached payload from a shell profile
+    description: A line added to a shell profile runs every time a new terminal session opens. Ending it with "& disown" puts the payload in the background and drops it from the jobs table, so the process outlives the terminal. LawfulRAT appends a line of this form to ~/.zshrc, and uses the same launcher in the global Git hooks it installs.
+    code: echo '"<PAYLOAD_PATH>" & disown' >> ~/.zshrc
+    tactics:
+      - Persistence
+    techniques:
+      - T1546.004
+    tags:
+      - zsh
+      - startup
+      - lawfulrat
 paths:
   - shell built-in command (bash)
+  - shell built-in command (zsh)
 detections:
-  - name: No detection content at time of writing
+  - name: "File monitoring: a process other than an editor or a known installer writes to ~/.zshrc, ~/.zprofile, ~/.bash_profile or ~/.bashrc, especially when the added line ends in \"& disown\""
     url: N/A
 resources:
   - name: disown man page
@@ -23,3 +35,5 @@ resources:
     url: https://man7.org/linux/man-pages/man1/bash.1.html
   - name: Poseidon Stealer
     url: https://www.esentire.com/blog/poseidon-stealer-uses-sora-ai-lure-to-infect-macos
+  - name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
+    url: https://www.jamf.com/blog/lawfulrat-macos-rat/
