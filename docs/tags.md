@@ -185,6 +185,7 @@ Known malware that uses this technique (lowercase).
 | `genieo` | Genieo adware |
 | `shlayer` | Shlayer trojan |
 | `cleanmaster` | CleanMaster PUP |
+| `lawfulrat` | LawfulRAT remote access trojan |
 
 ### Vulnerability Reference
 CVE identifiers (lowercase) for vulnerabilities the use case exploits.

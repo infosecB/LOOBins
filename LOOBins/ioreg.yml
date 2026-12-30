@@ -48,6 +48,17 @@ example_use_cases:
   tags:
   - oneliner
   - vmcheck
+- name: Read the hardware UUID and serial number to identify the host
+  description: The IOPlatformExpertDevice entry holds the IOPlatformUUID and IOPlatformSerialNumber values, which stay the same across reboots and reinstalls. Malware uses them to give each victim a stable ID. LawfulRAT runs this command in both of its stages and derives the device ID it sends to its operators from the two values.
+  code: ioreg -c IOPlatformExpertDevice -d 2
+  tactics:
+  - Discovery
+  techniques:
+  - T1082
+  tags:
+  - oneliner
+  - system-info
+  - lawfulrat
 paths:
 - /usr/sbin/ioreg
 detections:
@@ -60,3 +71,5 @@ resources:
     url: https://evasions.checkpoint.com/src/MacOS/macos.html
   - name: 'SwiftBelt-JXA Situational Awareness Tool'
     url: https://github.com/cedowens/SwiftBelt-JXA/blob/main/SwiftBelt-JXA.js#520
+  - name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
+    url: https://www.jamf.com/blog/lawfulrat-macos-rat/
