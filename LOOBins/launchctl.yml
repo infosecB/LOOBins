@@ -16,6 +16,30 @@ example_use_cases:
   - bash
   - zsh
   - oneliner
+- name: Bootstrap a LaunchAgent into the user's GUI session
+  description: bootstrap is the current replacement for the legacy load subcommand. It registers a LaunchAgent plist in the logged-in user's GUI domain without root, and the job starts right away if the plist sets RunAtLoad. Detections that only look for launchctl load miss it. RPG Stealer's loader registers its persistence this way, with an Apple-style label.
+  code: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/<LABEL>.plist
+  tactics:
+  - Execution
+  - Persistence
+  techniques:
+  - T1569.001
+  - T1543.001
+  tags:
+  - oneliner
+  - plist
+  - rpg-stealer
+- name: Force-restart a running job
+  description: kickstart -k kills the running instance of a launchd job and starts it again at once. Malware can use it to swap in a new build, or to relaunch itself so that a newly granted privacy permission applies. RPG Stealer polls the user and system TCC.db files while it shows a fake Chrome update window that asks for Full Disk Access, and restarts its LaunchAgent with this command when either file changes. Jamf inferred the restart from the job exiting on SIGTERM in a sandbox run.
+  code: launchctl kickstart -k gui/$(id -u)/<LABEL>
+  tactics:
+  - Execution
+  techniques:
+  - T1569.001
+  tags:
+  - oneliner
+  - permissions
+  - rpg-stealer
 - name: Persistent launch agent 
   description: Creation of a persistent launch agent called with $HOME/Library/LaunchAgents/com.apple.updates.plist
   code: launchctl load -w ~/Library/LaunchAgents/com.apple.updates.plist
@@ -28,11 +52,19 @@ paths:
 detections:
 - name: LaunchAgents and LaunchDaemons must have a plist file on disk in the root, system, or user Library directory. Monitoring for plist's with executables located in /tmp or /Shared could identify suspicious applications. 
   url: N/A
+- name: "Elastic: Launch Service Creation and Immediate Loading - correlates a launch agent file write with a launchctl load or bootstrap within 30 seconds"
+  url: https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/persistence_creation_change_launch_agents_file
+- name: "Command line argument detection: launchctl executed with kickstart -k against a gui/<UID>/ service, especially when the parent is a shell started by an app in ~/Library/Application Support"
+  url: N/A
 - name: "Jamf Protect: Detect launchctl activity that unloads or bootsout specific service"
   url: https://github.com/jamf/jamfprotect/blob/main/custom_analytic_detections/launchctl_unload_and_bootout.yaml
 resources:
 - name: '20 Common Tools & Techniques used by macOS threat Actors & Malware' 
   url: https://www.sentinelone.com/labs/20-common-tools-techniques-used-by-macos-threat-actors-malware/
+- name: 'Jamf Threat Labs: RPG Stealer, a signed macOS stealer and RAT posing as a Chrome updater'
+  url: https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/
+- name: 'launchctl man page'
+  url: https://keith.github.io/xcode-man-pages/launchctl.1.html
 - name: 'Mitre Attack Technique: launchctl T1569'
   url: https://attack.mitre.org/techniques/T1569/001/
 - name: 'MITRE ATT&CK T1543.001  Create or Modify System Process: Launch Agent '

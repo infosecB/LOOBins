@@ -186,6 +186,7 @@ Known malware that uses this technique (lowercase).
 | `shlayer` | Shlayer trojan |
 | `cleanmaster` | CleanMaster PUP |
 | `lawfulrat` | LawfulRAT remote access trojan |
+| `rpg-stealer` | RPG Stealer infostealer and remote access trojan |
 
 ### Vulnerability Reference
 CVE identifiers (lowercase) for vulnerabilities the use case exploits.
