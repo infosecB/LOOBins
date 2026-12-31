@@ -55,6 +55,17 @@ example_use_cases:
   - T1489
   tags:
   - processes
+- name: Kill leftover hidden-browser instances on startup
+  description: Matching processes by a --user-data-dir pattern finds browser instances running with a non-default profile directory. RPG Stealer runs this on agent startup to kill hidden browser (HVNC) instances left over from earlier sessions, before the operator launches a fresh hidden browser session with stolen cookies. The double dash keeps the pattern from being parsed as pkill options.
+  code: pkill -f -- --user-data-dir=.*hvnc_
+  tactics:
+  - Defense Impairment
+  techniques:
+  - T1562.001
+  tags:
+  - processes
+  - hvnc
+  - rpg-stealer
 paths:
 - /usr/bin/pkill
 detections:
@@ -65,5 +76,7 @@ detections:
 resources:
 - name: "Fake DeepSeek Site Infects Mac Users with Atomic (AMOS) Stealer"
   url: https://www.esentire.com/blog/fake-deepseek-site-infects-mac-users-with-atomic-stealer
+- name: 'Jamf Threat Labs: RPG Stealer, a signed macOS stealer and RAT posing as a Chrome updater'
+  url: https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/
 - name: "SS64 pkill man page"
   url: https://ss64.com/mac/pkill.html
