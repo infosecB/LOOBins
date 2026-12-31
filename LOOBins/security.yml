@@ -5,7 +5,7 @@ full_description: security is a command-line utility included in macOS that allo
 created: 2023-04-24
 example_use_cases:
   - name: Dump credentials, keys, certificates, and other sensitive information from Keychain
-    description: This command will dump keychain passwords from login.keychain
+    description: This command will dump keychain passwords from login.keychain. RPG Stealer runs security dump-keychain -d after obtaining the login password, to read the keychain contents and Chrome's Safe Storage key once Full Disk Access is granted.
     code: sudo security dump-keychain -d login.keychain
     tactics:
       - Credential Access
@@ -14,6 +14,7 @@ example_use_cases:
     tags:
       - bash
       - lawfulrat
+      - rpg-stealer
   - name: Retrieve Chrome's "Chrome Safe Storage" password manager secret
     description: This command will retrieve the Chrome Safe Storage password manager secret from the keychain. Other Chromium-based browsers keep a Safe Storage key of their own. LawfulRAT reads it for Chrome, Chromium, Brave, Microsoft Edge, Opera and Opera GX, and uses it to decrypt saved logins and cookies.
     code: security find-generic-password -w -s "Chrome Safe Storage"
@@ -55,3 +56,5 @@ resources:
     url: https://ss64.com/osx/security.html
   - name: 'Jamf Threat Labs: LawfulRAT, a Rust-based macOS RAT that labels its remote control sessions as lawful support'
     url: https://www.jamf.com/blog/lawfulrat-macos-rat/
+  - name: 'Jamf Threat Labs: RPG Stealer, a signed macOS stealer and RAT posing as a Chrome updater'
+    url: https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/

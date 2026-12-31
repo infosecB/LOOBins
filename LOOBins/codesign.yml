@@ -25,6 +25,15 @@ example_use_cases:
       - application
       - permissions
       - rpg-stealer
+  - name: Verify an unpacked bundle before installing it
+    description: The --strict flag rejects bundles that do not fully conform to the code-signing requirements. RPG Stealer's loader unzips its embedded payload into a short-lived staging directory under $TMPDIR and runs this check on the unpacked bundle before installing it, so a failed signature check is a sign the staging directory was written by a loader rather than by a normal installer.
+    code: codesign --verify --strict <BUNDLE>.app
+    tactics:
+      - Execution
+    techniques:
+      - T1105
+    tags:
+      - rpg-stealer
 paths:
   - /usr/bin/codesign
 detections:

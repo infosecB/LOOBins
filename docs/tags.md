@@ -111,6 +111,8 @@ Adversary technique or method described.
 | `ipc` | Inter-process communication |
 | `geolocation` | Location discovery |
 | `cookie-theft` | Browser cookie theft |
+| `clickfix` | ClickFix lure: user pastes a malicious command into Terminal |
+| `hvnc` | Hidden virtual network computing / hidden browser session |
 | `vmcheck` | Virtual machine detection |
 | `domain-enumeration` | Directory/domain enumeration |
 | `kerberoasting` | Kerberoasting service accounts |
@@ -217,3 +219,4 @@ Cross-references to other macOS binaries used in the example.
 | `payload` | Involves payload creation/delivery |
 | `dylib` | Dynamic library involvement |
 | `sigkill` | SIGKILL signal |
+| `curl` | Uses curl |
