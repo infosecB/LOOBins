@@ -1,0 +1,60 @@
+name: Update STIX bundle
+
+# Keep the committed src/loobins_stix.json in sync with the LOOBin corpus.
+# Regeneration is deterministic (stable IDs, sorted objects, no
+# wall-clock timestamps), so a run with no corpus changes produces no
+# diff and no commit. The daily schedule is a safety net for merges
+# that bypass the push trigger; workflow_dispatch allows a manual refresh.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "LOOBins/**"
+      - "src/pyloobins/**"
+  schedule:
+    - cron: '0 7 * * *' # Daily 07:00 UTC, after auto-release
+  workflow_dispatch:
+
+# Queue regenerations instead of racing on the push back to main.
+concurrency:
+  group: update-stix
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    name: Regenerate STIX bundle
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.PAT_TOKEN }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Regenerate STIX bundle
+        run: uv run pyloobins export-stix --path src --file-name loobins_stix.json
+
+      - name: Commit if the bundle changed
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        run: |
+          if git diff --quiet -- src/loobins_stix.json; then
+            echo "STIX bundle already up to date; nothing to commit"
+            exit 0
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/loobins_stix.json
+          git commit -m "chore: regenerate STIX bundle [skip ci]"
+          git pull --rebase https://${PAT_TOKEN}@github.com/infosecB/LOOBins.git main
+          git push https://${PAT_TOKEN}@github.com/infosecB/LOOBins.git HEAD:main
