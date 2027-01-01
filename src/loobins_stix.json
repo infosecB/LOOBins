@@ -1,813 +1,13 @@
 {
     "type": "bundle",
-    "id": "bundle--cc55ca8a-694b-45fe-9072-70cff8194f90",
+    "id": "bundle--c5fbec67-d1d8-5ec9-9bbd-764f0351cb71",
     "objects": [
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--d1811402-3ca0-4014-9995-ba43fb5a54e4",
-            "created": "2023-06-06T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.403586Z",
-            "name": "log",
-            "description": "The log command can be used to access system log messages from Apple Unified Logging (AUL). The tool can be used to inspect exiting logs, stream logs in realtime, and delete logs. This tool is normally used by system admins and application developers for troubleshooting purposes but can be used by an adversary to gain an understanding of the user's behavior or to cover up their tracks by deleting log messages.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/log/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--ff1626fb-c4e9-40cb-bb99-9badc9f5e268",
-            "created": "2023-05-24T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.403881Z",
-            "name": "defaults",
-            "description": "The defaults binary is normally used to interact with the user defaults system, a database of macOS used to manage system settings much like the Windows Registry. The database can be abused by threat actors to change settings in attempt to evade defenses or to gain persistence.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/defaults/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--0b776cac-9d7a-40c4-96af-8ecf160cf4d4",
-            "created": "2023-08-31T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404048Z",
-            "name": "systemsetup",
-            "description": "systemsetup configures certain per-machine settings typically configured in the System Preferences application.\nThe systemsetup command requires at least \"admin\" privileges to run.\n",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/systemsetup/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--7ab886dc-ef1c-4d5c-bc0c-416149279eaf",
-            "created": "2023-05-10T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404204Z",
-            "name": "open",
-            "description": "The open command-line utility can be used to open files, folders, app, URLs or header files in their associate macOS app.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/open/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--77c6ffb7-d01d-4478-93ad-90f058a7470b",
-            "created": "2023-04-20T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404355Z",
-            "name": "ioreg",
-            "description": "The I/O Kit registry (ioreg) is a useful binary that can be used to gather data such as detecting if a VM is used, getting USB device vendor names, checking if a screen is locked, etc.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/ioreg/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--70cd0900-9eef-40a3-b6c1-5601aa1e7740",
-            "created": "2023-04-24T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404502Z",
-            "name": "security",
-            "description": "security is a command-line utility included in macOS that allows users to interact with the Keychain app. Keychains allow users to manager passwords and credentials for many services and features, including Wi-Fi and website passwords, secure notes, certificates, and Kerberos.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/security/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--e4c4aadd-8db5-45e7-8fc2-6d91d49fc997",
-            "created": "2023-08-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404646Z",
-            "name": "dsconfigad",
-            "description": "This tool allows command-line configuration of the Active Directory Plug-in. dsconfigad has the same functionality for configuring the Active Directory plugin as the Directory Utility application. It requires \"admin\" privileges to the local workstation and to the Directory to make changes.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/dsconfigad/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--a61c8571-39e0-4ae1-8a5b-6302d96c3e82",
-            "created": "2023-11-17T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404788Z",
-            "name": "say",
-            "description": "This tool uses the Speech Synthesis manager to convert input text to audible speech and either play it through the sound output device chosen in System Preferences or save it to an AIFF file.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/say/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--3cedf22e-a24f-471b-82af-58c9c41897fe",
-            "created": "2023-05-16T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.404937Z",
-            "name": "profiles",
-            "description": "Profiles on macOS are responsible for managing different types of profiles including configuration, provisioning, bootstraptoken, or enrollment. However, starting from macOS 11.0, this tool cannot be used for installing configuration profiles.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/profiles/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--45eee7f6-1582-418b-8758-30fd52fd69b9",
-            "created": "2024-07-15T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.405088Z",
-            "name": "streamzip",
-            "description": "streamzip is a system utility that can be utilized to compress data from \"stdin\" and write the data directly to \"stdout\", no temporary files are created. The tool can be used by malicious actors to collect and exfiltrate sensitive data without leaving staged data archive artifacts on disk.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/streamzip/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--9e33ef71-fd4e-435d-b97c-954095fee9d8",
-            "created": "2024-07-25T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.40524Z",
-            "name": "chflags",
-            "description": "The chflags utility modifies the file flags of the listed files as \nspecified by the flags operand.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/chflags/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--9cd7c808-c282-4435-93bc-8559aa8d917d",
-            "created": "2023-04-20T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.405393Z",
-            "name": "xattr",
-            "description": "The xattr command can be used to display, modify or remove the extended attributes of one or more files, including directories and symbolic links.  Extended attributes are arbitrary metadata stored with a file, but separate from the filesystem attributes (such as modification time or file size).  The metadata is often a null-terminated UTF-8 string, but can also be arbitrary binary data.  xattr can be used to bypass Gatekeeper.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/xattr/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--44fd26c7-7a48-4fcb-b6bf-e6f5f6b6b45a",
-            "created": "2023-07-12T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.405548Z",
-            "name": "caffeinate",
-            "description": "caffeinate creates assertions to alter system sleep behavior.  If no assertion flags are specified, caffeinate creates an assertion to prevent idle sleep.\nIf a utility is specified, caffeinate creates the assertions on the utility's behalf, and those assertions will persist for the duration of the utility's execution.\nOtherwise, caffeinate creates the assertions directly, and those assertions will persist until caffeinate exits.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/caffeinate/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--3e38fc6c-e7a4-40e7-9dad-d76ebb355290",
-            "created": "2023-05-17T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.405708Z",
-            "name": "tclsh",
-            "description": "tclsh is a shell-like utility that runs Tcl from standard input or a file. tclsh holds the \"com.apple.security.cs.disable-library-validation\" entitlement and is capable of loading arbitary plug-ins, framework, and libraries without requiring signed code.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/tclsh/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--dcf76c69-3bde-4534-a83f-7dd3fbde50ef",
-            "created": "2023-06-21T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.405864Z",
-            "name": "scutil",
-            "description": "scutil provides a command line interface to the dynamic store data maintained by configd. Interaction with this data (using the SystemConfiguration.framework SCDynamicStore APIs) is handled with a set of commands read from standard input.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/scutil/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--850f7cff-f078-4c9d-883c-f635830d8e20",
-            "created": "2023-04-27T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406008Z",
-            "name": "screencapture",
-            "description": "A tools that allows users to take screenshots of their desktop or specific app windows. The tool can be used by malicious actors to collect sensitve information from the targeted system.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/screencapture/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--e23578ae-56f0-4f3e-929f-56e92dcff96a",
-            "created": "2023-05-07T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406149Z",
-            "name": "plutil",
-            "description": "plutil is a command-line utility used for managing property list (.plist) files. These files are commonly used by macOS to store a app settings and other configuration info. The utility allows users to check the validity of plist files `plutil -lint`, convert plist files between XML and binary formats (plutil -convert), and add, modify or remove plist key value pairs.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/plutil/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--836897c9-2766-4099-bcda-fbf2b80613d9",
-            "created": "2023-05-27T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406292Z",
-            "name": "launchctl",
-            "description": "launchctl can be used to load, start, stop, and unload macOS services. It is a command-line frontend to launchd.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/launchctl/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--911d6a94-cd5c-465f-a23d-eff2cfb825a8",
-            "created": "2023-07-12T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406432Z",
-            "name": "odutil",
-            "description": "To look at internal state information for opendirectoryd, enable or disable logging, or change statistics settings.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/odutil/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--48d74768-92b0-4fcc-9a87-d829c51c9d83",
-            "created": "2023-05-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406573Z",
-            "name": "dsexport",
-            "description": "dsexport is a command-line utility designed to export records from the directory services database on a local host or from a connected LDAP service. The tool can be used to gather information about users, groups, and computers. The tool can also be used to export the directory services database to a file for offline analysis.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/dsexport/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--7b47d292-48a9-4684-8989-bc26b0352550",
-            "created": "2023-05-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406712Z",
-            "name": "nvram",
-            "description": "A full length description of the binary goes here.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/nvram/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--402db00a-f377-4783-8dbd-c98fdec66d3e",
-            "created": "2023-06-28T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406852Z",
-            "name": "mktemp",
-            "description": "The mktemp binary located in \"usr/bin/mktemp\" can generate unique directory or file names and has historically been used to generate unique payloads.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/mktemp/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--895f447a-4dd8-4aa3-a0c5-3ddaa7a47387",
-            "created": "2023-07-30T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.406994Z",
-            "name": "kextstat",
-            "description": "Deprecated tool in favor of kmutil. Lists loaded kernal extensions",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/kextstat/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--d3ee6ce0-2e22-4d8d-a0c2-adf7fd689100",
-            "created": "2023-05-19T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.407139Z",
-            "name": "dns-sd",
-            "description": "dns-sd can be used to interact with the Multicast DNS (mDNS) and DNS Service Discovery (DNS-SD) protocols. The tool is useful for administrators but can also be abused by malicious actors to discover local network services.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/dns-sd/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--49826ad0-4daa-4fb6-a3c4-4f693524ad49",
-            "created": "2023-05-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.407279Z",
-            "name": "sqlite3",
-            "description": "sqlite is a command-line utility that allows users to query and manage sqlite databases. Many components of macOS and apps used sqlite to store data. Attackers can leverage this tool to discover sensitive data.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/sqlite3/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--12bd05d3-3e8c-4a41-97c4-32200c72bcdf",
-            "created": "2023-12-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.40742Z",
-            "name": "swift",
-            "description": "The swift command is an interactive environment (REPL) for Swift.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/swift/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--4f07105e-4a01-4968-8b8f-6702bc15f057",
-            "created": "2023-04-22T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.407564Z",
-            "name": "networksetup",
-            "description": "networksetup extensive tool for reading and setting various network configuration details useful for Discovery and Command and Control.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/networksetup/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--7f7119bc-7bec-48d0-ba1d-e848c658f8bc",
-            "created": "2023-05-14T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.407705Z",
-            "name": "osacompile",
-            "description": "osacompile is a utility used to compile scripts into executables. It's a component of Open Scripting Architecture (OSA) that Apple uses for its scripting languages, like AppleScript and JavaScript for Automation (JXA). osacompile accepts AppleScript code as input and produces a compiled script file, which can be either a script file (.scpt), an app (.app), a droplet, or a script bundle.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/osacompile/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--b204ace8-fb44-4b54-9fef-ec94b1feffce",
-            "created": "2023-04-27T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.407847Z",
-            "name": "last",
-            "description": "The command shows a list of user sessions including the user name, terminal used, host name, start and stop times, and duration. It also indicates if a session is still active or was terminated unexpectedly.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/last/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--29b189d0-a853-4d2d-90df-5fe50904f339",
-            "created": "2023-04-11T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.408026Z",
-            "name": "pbpaste",
-            "description": "Retrieves the contents of the clipboard (a.k.a. pasteboard) and writes them to the standard output (stdout). The utility is often used for creating new files with the clipboard content or for piping clipboard contents to other commands. It can also be used in shell scripts that may require clipboard content as input.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/pbpaste/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--3a23c681-a5e3-457b-b932-fbf47d7aec34",
-            "created": "2023-07-12T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.40817Z",
-            "name": "system_profiler",
-            "description": "system_profiler reports on the hardware and software configuration of the system. It can generate plain text reports or XML reports which can be opened with System Information.app",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/system_profiler/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--1efca342-abe1-43e5-a4da-45df1c6e7ed7",
-            "created": "2023-09-12T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.40831Z",
-            "name": "sfltool",
-            "description": "sfltool allows interactions with the Shared File List framework, which can be used to modify application recent documents, favorites, and more.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/sfltool/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--1b6a018f-d179-41dc-afc5-bcf1c17d529c",
-            "created": "2023-08-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.40845Z",
-            "name": "dscacheutil",
-            "description": "dscacheutil does various operations against the Directory Service cache including gathering statistics, initiating lookups, inspection, cache flush, etc.\nThis tool replaces most of the functionality of the lookupd tool previously available in the OS.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/dscacheutil/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--db85cf16-990c-4f89-ab68-cdafa3cd87da",
-            "created": "2023-05-22T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.408589Z",
-            "name": "nscurl",
-            "description": "macOS version of curl that is used to download files to a target without applying the quarantine extended attribute",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/nscurl/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--4668d3bb-1e93-48f5-963c-98bc0cb88ac2",
-            "created": "2023-09-11T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.408729Z",
-            "name": "sw_vers",
-            "description": "sw_vers prints macOS version information, including the exact macOS version number.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/sw_vers/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--d8098435-7024-4c1c-b924-7c4c57007d90",
-            "created": "2023-04-25T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.408875Z",
-            "name": "softwareupdate",
-            "description": "A command-line utility for running software updates.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/softwareupdate/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--93fd6450-05e7-4fac-a98c-992bc894998c",
-            "created": "2023-05-20T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.409015Z",
-            "name": "safaridriver",
-            "description": "safaridriver is a tool that is used to enable Selenium testing via the macOS WebDriver protocol. Once enabled, the WebDriver API could be abused by attackers to communicate with external servers for command and control or exfiltration purposes.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/safaridriver/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--beef52ae-321b-4593-bbbe-7dd312a7d952",
+            "id": "tool--b9a12c7a-6786-54c7-a7a1-aca738922194",
             "created": "2023-04-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.409158Z",
-            "name": "SetFile",
-            "description": "Uses the CommandLine/Terminal to set file and or directory attributes. It can set attributes, creator, creation date, modification date, and file type for multiple files at a time.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/SetFile/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--89abac91-6d03-490a-80a2-fc1340fc928a",
-            "created": "2023-04-22T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.409301Z",
-            "name": "mdfind",
-            "description": "mdfind to locate files on MacOS by searching a pre-built database. It is a command-line alternative to Spotlight in MacOS",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/mdfind/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--2805f20f-b010-4199-9ab1-f029d77364c0",
-            "created": "2023-05-01T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.409448Z",
-            "name": "tmutil",
-            "description": "A tool for managing Time Machine, the native macOS backup utility.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/tmutil/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--e6e71c94-49fd-4882-9a93-fee1c1870e71",
-            "created": "2023-04-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.40959Z",
+            "modified": "2023-04-23T00:00:00.000Z",
             "name": "GetFileInfo",
             "description": "Uses the CommandLine/Terminal to return type, creator, attributes, created, and modified file information of a file or directory.",
             "labels": [
@@ -825,11 +25,11 @@
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--335cdea9-c4e8-439e-83e9-79a434c74177",
-            "created": "2023-05-05T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.409733Z",
-            "name": "textutil",
-            "description": "The textutil binary is a command-line utility included in macOS that allows users to manipulate text files of various formats, using the mechanisms provided by the Cocoa text system. Formats include rtf, html, docx and others",
+            "id": "tool--8ec4b77e-6182-5c5e-adac-69e7f756d2ca",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "PlistBuddy",
+            "description": "PlistBuddy is an Apple-supplied utility for reading and modifying property lists. It is normally driven interactively, but the -c switch executes a single Add, Set, Print, Delete, Copy, Merge, Import or Clear command and exits, which makes it scriptable. Entries are addressed by colon-delimited key paths with zero-based array indices, so a caller can construct or read an arbitrarily nested plist without ever handling a complete plist file. That is what makes it useful to an attacker. A LaunchAgent can be assembled key by key in place instead of being copied in from a download, a downloaded configuration blob can be queried for a single value, and live system state piped in on /dev/stdin can be parsed without writing a temporary file. PlistBuddy has been observed in Silver Sparrow, UpdateAgent and the DPRK-attributed SILENCELIFT backdoor.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -838,18 +38,18 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/textutil/"
+                    "url": "https://www.loobins.io/binaries/PlistBuddy/"
                 }
             ]
         },
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--4be2f6d3-ab3d-4ae8-b047-ccd5ff65f051",
-            "created": "2023-05-22T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.409873Z",
-            "name": "ssh-keygen",
-            "description": "ssh-keygen is a tool for creating new authentication key pairs for SSH (Secure Shell). ssh-keygen holds the \"com.apple.security.cs.disable-library-validation\" entitlement and is capable of loading arbitrary libraries without requiring signed code.",
+            "id": "tool--dbcbb14a-d864-509a-a0f0-3ba91d655c5d",
+            "created": "2026-10-08T00:00:00.000Z",
+            "modified": "2026-10-08T00:00:00.000Z",
+            "name": "Script Editor",
+            "description": "Script Editor is Apple's built-in application for writing, compiling and running AppleScript and JavaScript for Automation (JXA) scripts. It registers the applescript URL scheme, so a link in a web page can open Script Editor with script text already filled in. Attackers have used this in ClickFix-style campaigns to move the user-run step out of Terminal, which sidesteps the paste warning that macOS Tahoe 26.4 applies to terminal emulators but not the rest of the 26.4 protections. macOS scans AppleScript and JXA execution through the OpenScripting framework, recent Tahoe builds prompt the user to allow the script to be saved before it runs, and the user still has to let the browser open Script Editor and then click Run.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -858,16 +58,76 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/ssh-keygen/"
+                    "url": "https://www.loobins.io/binaries/Script Editor/"
                 }
             ]
         },
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--3e0f862e-7fb7-4533-a16b-0c7c1168620e",
+            "id": "tool--0773c8b9-c92a-5cb8-8903-1d0527105718",
+            "created": "2023-04-23T00:00:00.000Z",
+            "modified": "2023-04-23T00:00:00.000Z",
+            "name": "SetFile",
+            "description": "Uses the CommandLine/Terminal to set file and or directory attributes. It can set attributes, creator, creation date, modification date, and file type for multiple files at a time.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/SetFile/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--5cebf8b7-85b8-5d9c-b5b6-8dc7fc9167f3",
+            "created": "2023-07-12T00:00:00.000Z",
+            "modified": "2023-07-12T00:00:00.000Z",
+            "name": "caffeinate",
+            "description": "caffeinate creates assertions to alter system sleep behavior.  If no assertion flags are specified, caffeinate creates an assertion to prevent idle sleep.\nIf a utility is specified, caffeinate creates the assertions on the utility's behalf, and those assertions will persist for the duration of the utility's execution.\nOtherwise, caffeinate creates the assertions directly, and those assertions will persist until caffeinate exits.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/caffeinate/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--d588b47e-2d67-5a58-bb93-685c0eeeb454",
+            "created": "2024-07-25T00:00:00.000Z",
+            "modified": "2024-07-25T00:00:00.000Z",
+            "name": "chflags",
+            "description": "The chflags utility modifies the file flags of the listed files as \nspecified by the flags operand.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/chflags/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--a8c9f721-e6d6-50a7-921f-176cbf363745",
             "created": "2024-07-29T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410012Z",
+            "modified": "2024-07-29T00:00:00.000Z",
             "name": "codesign",
             "description": "The codesign command is used to create, check, and display code signatures, as well as inquire into the dynamic status of signed code in the system.",
             "labels": [
@@ -885,11 +145,11 @@
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--61ce4b7a-5cd5-4929-bbd4-371a3b252186",
-            "created": "2023-04-25T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.41015Z",
-            "name": "dscl",
-            "description": "An extensive tool for communicating with the Directory Services, useful for Discovery.",
+            "id": "tool--b26ef714-1f57-5ef8-b0d0-a1d578286392",
+            "created": "2023-05-14T00:00:00.000Z",
+            "modified": "2023-05-14T00:00:00.000Z",
+            "name": "csrutil",
+            "description": "Used to enable/disable SIP, configure netboot and authenticated-root settings",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -898,18 +158,18 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/dscl/"
+                    "url": "https://www.loobins.io/binaries/csrutil/"
                 }
             ]
         },
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--6c0a7e81-89a5-4931-acd0-2ad0d79edc1c",
-            "created": "2023-05-21T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410289Z",
-            "name": "hdiutil",
-            "description": "hdiutil manipulates disk images such as DMG and ISO files. You can mount, unmount, create, resize and verify disk images. Including encrypted images.",
+            "id": "tool--1a7e97cf-f822-59b4-9973-6e8f3d045fc9",
+            "created": "2023-05-24T00:00:00.000Z",
+            "modified": "2023-05-24T00:00:00.000Z",
+            "name": "defaults",
+            "description": "The defaults binary is normally used to interact with the user defaults system, a database of macOS used to manage system settings much like the Windows Registry. The database can be abused by threat actors to change settings in attempt to evade defenses or to gain persistence.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -918,18 +178,18 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/hdiutil/"
+                    "url": "https://www.loobins.io/binaries/defaults/"
                 }
             ]
         },
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--28a3f1f3-0223-47de-9109-df209282ad4b",
-            "created": "2023-04-19T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410427Z",
-            "name": "osascript",
-            "description": "The osascript binary is a command-line utility included in macOS that allows users to run AppleScript and Open Scripting Architecture (OSA) scripts or commands. AppleScript is a scripting language that is designed for power users to automate various tasks, application actions, and to interact with the operating system.",
+            "id": "tool--91e39c13-dad4-5bb3-81fe-8e7b21ef851e",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "diskutil",
+            "description": "diskutil is the macOS command-line front end for local disk management. It lists physical and virtual disks, reports partition maps and APFS container layouts, mounts and unmounts volumes, manages APFS cryptographic users and FileVault state, lists and deletes APFS snapshots, and erases volumes, containers and whole disks. Its read-only verbs run without privileges and describe the entire storage topology of a host, including attached external and backup media and which volumes are encrypted. Its write verbs require ownership of the target disk, which in practice means root, and are irreversible - the man page itself warns that most of them present no confirmation prompt. That combination makes diskutil useful to an attacker at both ends of an intrusion - for storage reconnaissance early on, and for anti-forensics, recovery inhibition and destruction at the end. The utility also exposes mount options directly via -mountOptions, which diskarbitrationd passes verbatim to the filesystem mount program; this was the basis of CVE-2023-42931. Existing detection coverage for noowners mounts, such as Elastic's TCC-bypass rule and Jamf Protect's AUE_MOUNT telemetry correlation, matches on mount_apfs, the helper diskarbitrationd invokes to perform the mount - not on diskutil itself, since diskutil only requests the mount and exits. A rule written against mount_apfs will not fire on the diskutil invocation that triggered it, so detecting this technique from diskutil activity requires new coverage keyed on diskutil's own command-line arguments rather than the downstream mount_apfs process.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -938,18 +198,18 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/osascript/"
+                    "url": "https://www.loobins.io/binaries/diskutil/"
                 }
             ]
         },
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--405b09d5-6036-4cab-b6ba-51a3b0e12701",
-            "created": "2023-05-15T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410567Z",
-            "name": "lsregister",
-            "description": "lsregister is used to build, dump, and check the validity of the Launch Services database. This database is often abused to create custom URL scheme handlers that point to malicious apps.",
+            "id": "tool--f143d9d7-0a73-5e84-9746-fa94ce4f0665",
+            "created": "2025-05-27T00:00:00.000Z",
+            "modified": "2025-05-27T00:00:00.000Z",
+            "name": "disown",
+            "description": "disown is a system utility that can be utilized to persist a shell process after a terminal has been closed or a shell session has been terminated. This is accomplished by preventing a SIGHUP from being sent to the running job, and removing the process from the shell jobs table. Unlike nohup which is used during process initialization, disown can be used to modify an existing process.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -958,56 +218,16 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/lsregister/"
+                    "url": "https://www.loobins.io/binaries/disown/"
                 }
             ]
         },
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--54b47b54-2380-42a6-8c64-341a29b1e04d",
-            "created": "2023-04-20T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410706Z",
-            "name": "sysctl",
-            "description": "Gets the macOS hardware information, which can be used to determine whether the target macOS host is running on a physical or virtual machine.",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/sysctl/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--b415e495-d99c-4bbd-ac9e-f07f8c36172e",
-            "created": "2023-05-29T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410845Z",
-            "name": "mdls",
-            "description": "mdls list file metadata across standard metadata (creation date, size), extended attribute (quarantine), and Spotlight APIs (Finder flags).",
-            "labels": [
-                "living-off-the-land",
-                "loobins"
-            ],
-            "external_references": [
-                {
-                    "source_name": "LOOBins",
-                    "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/mdls/"
-                }
-            ]
-        },
-        {
-            "type": "tool",
-            "spec_version": "2.1",
-            "id": "tool--60877959-ed19-4173-81b2-938a382cba95",
+            "id": "tool--fe95c86f-46c8-54e1-ad31-3135dcc00b93",
             "created": "2023-05-04T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.410985Z",
+            "modified": "2023-05-04T00:00:00.000Z",
             "name": "ditto",
             "description": "ditto is a command line utility that is commonly used to copy files and directories while preserving file attributes and permissions. The tool can be used by malicious actors to collect and exfiltrate sensitive data, move laterally, and/or perform DLL hijacking or binary replacement attacks.",
             "labels": [
@@ -1025,11 +245,1051 @@
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--30ac4856-683f-4d86-a792-451bd50cabb1",
+            "id": "tool--a5713154-9ab3-5813-a34d-002b454e4dd8",
+            "created": "2023-05-19T00:00:00.000Z",
+            "modified": "2023-05-19T00:00:00.000Z",
+            "name": "dns-sd",
+            "description": "dns-sd can be used to interact with the Multicast DNS (mDNS) and DNS Service Discovery (DNS-SD) protocols. The tool is useful for administrators but can also be abused by malicious actors to discover local network services.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dns-sd/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--b0f90f89-f30b-53fc-8630-c2ba71059923",
+            "created": "2023-08-23T00:00:00.000Z",
+            "modified": "2023-08-23T00:00:00.000Z",
+            "name": "dscacheutil",
+            "description": "dscacheutil does various operations against the Directory Service cache including gathering statistics, initiating lookups, inspection, cache flush, etc.\nThis tool replaces most of the functionality of the lookupd tool previously available in the OS.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dscacheutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--b1dd854c-a4e6-5b0d-89ff-f098ee2c3369",
+            "created": "2023-04-25T00:00:00.000Z",
+            "modified": "2023-04-25T00:00:00.000Z",
+            "name": "dscl",
+            "description": "An extensive tool for communicating with the Directory Services, useful for Discovery.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dscl/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--1d392705-0959-5ce6-97f4-45450afbeb33",
+            "created": "2023-08-23T00:00:00.000Z",
+            "modified": "2023-08-23T00:00:00.000Z",
+            "name": "dsconfigad",
+            "description": "This tool allows command-line configuration of the Active Directory Plug-in. dsconfigad has the same functionality for configuring the Active Directory plugin as the Directory Utility application. It requires \"admin\" privileges to the local workstation and to the Directory to make changes.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dsconfigad/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--9ca45457-a75b-5d35-9efc-3d83361a830c",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "dseditgroup",
+            "description": "dseditgroup is Apple's supported command-line tool for manipulating a single named group record on the local Directory Services node or a bound network node such as Active Directory or LDAP. It grants admin rights, populates service access groups and audits membership. An attacker with code execution can run the same operations: a single \"-o edit -a\" invocation converts a controlled standard account into a local administrator, and the macOS service access control groups (com.apple.access_ssh, com.apple.access_screensharing) gating Remote Login and Screen Sharing are ordinary group records dseditgroup can add members to or delete. It is Apple-signed, is the documented way to change group membership, and runs constantly in MDM workflows.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dseditgroup/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--c2402a63-7310-57bc-a277-be7e8f14f2f1",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "dsenableroot",
+            "description": "dsenableroot is the command-line equivalent of Directory Utility's \"Enable Root User\" action. It writes a password\nonto the local root account and activates it, and -d disables it again. Administrator credentials can be passed with\n-u and -p, so the whole operation runs from a script with no interactive prompt. For an attacker who already holds\nadmin credentials, it creates a second UID 0 account that is independent of the compromised user, so it survives that\nuser's password reset or deletion. The Calisto trojan used it to enable the hidden root account with a hard-coded\npassword alongside Remote Login and Screen Sharing.\n",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dsenableroot/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--aba075cf-3670-5b3f-a09d-6c95aef63ab3",
             "created": "2023-05-23T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.411123Z",
+            "modified": "2023-05-23T00:00:00.000Z",
+            "name": "dsexport",
+            "description": "dsexport is a command-line utility designed to export records from the directory services database on a local host or from a connected LDAP service. The tool can be used to gather information about users, groups, and computers. The tool can also be used to export the directory services database to a file for offline analysis.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/dsexport/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--edbcb38b-c27f-578e-9951-dc9daa16ff90",
+            "created": "2026-11-07T00:00:00.000Z",
+            "modified": "2026-11-07T00:00:00.000Z",
+            "name": "fdesetup",
+            "description": "fdesetup configures and reports on FileVault full disk encryption. Some status verbs are available to any user, while most management verbs require root and authentication with a FileVault user's password or a recovery key. An attacker can use fdesetup to determine whether the disk is encrypted and how recovery is configured, perform an authenticated restart that bypasses the FileVault unlock screen, generate a new personal recovery key, grant an attacker-controlled account FileVault unlock rights, or disable FileVault entirely.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/fdesetup/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--a4e878eb-449b-5327-813e-702f957ba268",
+            "created": "2026-01-21T00:00:00.000Z",
+            "modified": "2026-01-21T00:00:00.000Z",
+            "name": "funzip",
+            "description": "funzip is a macOS utility that extracts a ZIP or gzip file directly to output from archives or other piped input. The malicious binaries use funzip to extract the malicious binary with a password and using head or tail commands.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/funzip/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--cd8a49b5-f0c9-5867-b7d3-e35540a8f268",
+            "created": "2023-05-21T00:00:00.000Z",
+            "modified": "2023-05-21T00:00:00.000Z",
+            "name": "hdiutil",
+            "description": "hdiutil manipulates disk images such as DMG and ISO files. You can mount, unmount, create, resize and verify disk images. Including encrypted images.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/hdiutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--bf2fea53-dede-5003-b804-44a18fe15e21",
+            "created": "2023-04-20T00:00:00.000Z",
+            "modified": "2023-04-20T00:00:00.000Z",
+            "name": "ioreg",
+            "description": "The I/O Kit registry (ioreg) is a useful binary that can be used to gather data such as detecting if a VM is used, getting USB device vendor names, checking if a screen is locked, etc.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/ioreg/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--174a353d-07d2-517e-9c98-a7f4662b86ef",
+            "created": "2026-11-07T00:00:00.000Z",
+            "modified": "2026-11-07T00:00:00.000Z",
+            "name": "jsc",
+            "description": "jsc is the command-line shell for JavaScriptCore, the JavaScript engine used by Safari and WebKit. It ships with macOS inside the JavaScriptCore framework but is not on the default PATH. Since macOS Ventura, the framework lives in the OS cryptex on the Preboot volume, and /System/Library/Frameworks/JavaScriptCore.framework is a symlink into it, so process telemetry typically reports the resolved /System/Volumes/Preboot/Cryptexes/OS/... path. Beyond evaluating JavaScript from a file, an inline expression, or standard input, the shell exposes built-in helpers such as readFile(), writeFile(), load(), and runString(), and supports WebAssembly. These give an attacker an Apple-signed interpreter for executing obfuscated script content, reading files, and writing arbitrary (including binary) files outside of commonly monitored interpreters such as osascript, python3, or perl. jsc has no native networking or shell execution capability, so it is typically paired with other tooling for those stages.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/jsc/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--536ba31b-6cc6-520d-a1aa-0aa097d6cfe3",
+            "created": "2023-07-30T00:00:00.000Z",
+            "modified": "2023-07-30T00:00:00.000Z",
+            "name": "kextstat",
+            "description": "Deprecated tool in favor of kmutil. Lists loaded kernel extensions",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/kextstat/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--dba8a323-ff23-5e0f-b375-9c2c43be4635",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "kickstart",
+            "description": "kickstart is a Perl script inside the Apple Remote Desktop agent bundle\n(/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart), Apple's supported way to\ninstall, activate, configure and restart the Remote Management service without a reboot, documented in Apple article\n101439. Running as root, it loads the com.apple.screensharing LaunchDaemon, enables the service, sets per-user ARD\nprivileges through dscl, and writes client settings to the RemoteManagement and RemoteDesktop plists. For an attacker\nwith root, this Apple-signed script turns a host into a controllable screen-sharing and remote-command endpoint (TCP\n5900 and 3283) with nothing dropped on disk, and can grant access to a chosen account, set a legacy VNC password, hide\nthe menu bar indicator and later strip the configuration. Mandiant observed attackers connecting over SSH, running\nkickstart to enable Remote Desktop, then moving laterally over the screen-sharing channel. On macOS 10.14 and later it\nchecks TCC state and warns that screen recording or control may still be blocked, so activation alone does not\nguarantee a usable screen unless the ARDAgent already holds the relevant TCC grants.\n",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/kickstart/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--264c0b5e-eb7e-5c49-a64c-bbb75ed58c16",
+            "created": "2026-07-26T00:00:00.000Z",
+            "modified": "2026-07-26T00:00:00.000Z",
+            "name": "killall",
+            "description": "killall is a built-in macOS utility that sends signals to processes selected by name. Although intended for legitimate process management, macOS malware has abused killall to terminate Terminal sessions, conceal malicious command execution, and repeatedly stop user-interface processes such as Finder, Dock, SystemUIServer, and NotificationCenter. This can disrupt normal desktop operation, suppress visible notifications, and force victims to continue an attacker-controlled interaction flow.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/killall/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--da0bc55c-d507-5341-a1a2-a257dd4444bb",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "kmutil",
+            "description": "kmutil is the KernelManagement command-line tool for kernel extensions on macOS 11 and later, the supported replacement for kextload, kextunload, and kextcache. Its subcommands each have an offensive counterpart. showloaded inventories kernel-resident security tooling, unload stops a legacy security kext or IOService, load installs attacker-supplied kernel code via a kernelmanagerd rebuild of the auxiliary kext collection, and the Recovery-only subcommands place code ahead of the OS in the boot chain or strip every third-party kext approval. Loading a third-party kext is heavily gated (root, an administrator approval prompt, a reboot, and on Apple silicon a machine already in Reduced Security), but kmutil ships with the base OS and is the expected tool for these operations.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/kmutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--33a4eca1-28ba-5e25-abed-61364ca8898f",
+            "created": "2023-04-27T00:00:00.000Z",
+            "modified": "2023-04-27T00:00:00.000Z",
+            "name": "last",
+            "description": "The command shows a list of user sessions including the user name, terminal used, host name, start and stop times, and duration. It also indicates if a session is still active or was terminated unexpectedly.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/last/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--22bcba95-0157-58a9-a6e6-87b94b7f6ca8",
+            "created": "2023-05-27T00:00:00.000Z",
+            "modified": "2023-05-27T00:00:00.000Z",
+            "name": "launchctl",
+            "description": "launchctl can be used to load, start, stop, and unload macOS services. It is a command-line frontend to launchd.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/launchctl/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--79dac8f2-3e4e-5480-9c1c-bdac4b79cc97",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "ldapsearch",
+            "description": "ldapsearch is the OpenLDAP command-line search client shipped in the base macOS image. It opens a connection to an LDAP server, binds either anonymously, with simple credentials, or over SASL, and returns matching directory entries as LDIF. On a Mac that is bound to Active Directory, or on any host that can reach a domain controller, it is a native way to enumerate the directory - users, groups, computers, service principal names, and account control flags - using either credentials supplied on the command line or the host's existing Kerberos ticket. Because it is already present and signed by Apple, an operator can perform the reconnaissance that would otherwise require dropping a dedicated collector to disk.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/ldapsearch/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--539b875d-a9a2-517c-b176-32219c154edf",
+            "created": "2023-06-06T00:00:00.000Z",
+            "modified": "2023-06-06T00:00:00.000Z",
+            "name": "log",
+            "description": "The log command can be used to access system log messages from Apple Unified Logging (AUL). The tool can be used to inspect existing logs, stream logs in realtime, and delete logs. This tool is normally used by system admins and application developers for troubleshooting purposes but can be used by an adversary to gain an understanding of the user's behavior or to cover up their tracks by deleting log messages.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/log/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--32e1abeb-e33f-5b10-95d7-16e6f678d31e",
+            "created": "2023-05-15T00:00:00.000Z",
+            "modified": "2023-05-15T00:00:00.000Z",
+            "name": "lsregister",
+            "description": "lsregister is used to build, dump, and check the validity of the Launch Services database. This database is often abused to create custom URL scheme handlers that point to malicious apps.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/lsregister/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--5063fd3d-8b4f-54b0-9b1d-5b9e31bf9a0e",
+            "created": "2023-04-22T00:00:00.000Z",
+            "modified": "2023-04-22T00:00:00.000Z",
+            "name": "mdfind",
+            "description": "mdfind to locate files on MacOS by searching a pre-built database. It is a command-line alternative to Spotlight in MacOS",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/mdfind/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--3e2bd5e1-0832-543f-a967-19566f2c95ff",
+            "created": "2023-05-29T00:00:00.000Z",
+            "modified": "2023-05-29T00:00:00.000Z",
+            "name": "mdls",
+            "description": "mdls list file metadata across standard metadata (creation date, size), extended attribute (quarantine), and Spotlight APIs (Finder flags).",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/mdls/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--88e4a68e-b3cc-5838-a4af-0956c25e3b41",
+            "created": "2026-11-07T00:00:00.000Z",
+            "modified": "2026-11-07T00:00:00.000Z",
+            "name": "mdutil",
+            "description": "mdutil manages the Spotlight metadata indexes stored on each volume. Spotlight indexes are used by mdfind, the Finder, and incident responders to locate files, and the on-disk Spotlight store can retain metadata useful during forensic investigations. An attacker with root can use mdutil to stop indexing so staged files do not appear in Spotlight searches, or erase and remove existing indexes to destroy forensic evidence. Any user can query indexing status.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/mdutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--2a4ce2e9-3c29-5ea1-8452-8a911977cd5c",
+            "created": "2023-06-28T00:00:00.000Z",
+            "modified": "2023-06-28T00:00:00.000Z",
+            "name": "mktemp",
+            "description": "The mktemp binary located in \"usr/bin/mktemp\" can generate unique directory or file names and has historically been used to generate unique payloads.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/mktemp/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--5afcb4c6-3ed9-53e4-ab0e-c2021a2c4dff",
+            "created": "2023-04-22T00:00:00.000Z",
+            "modified": "2023-04-22T00:00:00.000Z",
+            "name": "networksetup",
+            "description": "networksetup is an extensive tool for reading and setting various network configuration details useful for Discovery and Command and Control.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/networksetup/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--7d329ab5-3a3c-56b6-bdaa-3bea19bba26b",
+            "created": "2025-01-24T00:00:00.000Z",
+            "modified": "2025-01-24T00:00:00.000Z",
+            "name": "notifyutil",
+            "description": "The notifyutil binary is a command-line interface to the notify(3) API and notifyd(8) daemon, which manages Darwin notifications on macOS. This utility enables posting notifications, monitoring system-wide notification keys, and manipulating state values associated with notification keys. While designed for legitimate inter-process communication (IPC), notifyutil can be abused by threat actors to monitor system events (like screen lock, network changes, timezone updates), establish covert communication channels between processes, or gather intelligence about system state changes without triggering traditional security monitoring.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/notifyutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--1fd29077-1f4a-5385-80e4-1bac2fa85def",
+            "created": "2023-05-22T00:00:00.000Z",
+            "modified": "2023-05-22T00:00:00.000Z",
+            "name": "nscurl",
+            "description": "macOS version of curl that is used to download files to a target without applying the quarantine extended attribute",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/nscurl/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--8b1bbf4c-3033-5e3c-ac15-344a1eb0b551",
+            "created": "2023-05-23T00:00:00.000Z",
+            "modified": "2023-05-23T00:00:00.000Z",
+            "name": "nvram",
+            "description": "Access and manage the host's non-volatile random-access memory (NVRAM).",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/nvram/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--42fdb37a-1b0d-5a33-a2b0-c44b4b048b9f",
+            "created": "2023-07-12T00:00:00.000Z",
+            "modified": "2023-07-12T00:00:00.000Z",
+            "name": "odutil",
+            "description": "To look at internal state information for opendirectoryd, enable or disable logging, or change statistics settings.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/odutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--2a8118d6-4df5-5f78-a2a6-8926a60cc866",
+            "created": "2023-05-10T00:00:00.000Z",
+            "modified": "2023-05-10T00:00:00.000Z",
+            "name": "open",
+            "description": "The open command-line utility can be used to open files, folders, app, URLs or header files in their associate macOS app.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/open/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--32228d6e-f241-58d0-bdd6-a1d4857a1d86",
+            "created": "2023-05-14T00:00:00.000Z",
+            "modified": "2023-05-14T00:00:00.000Z",
+            "name": "osacompile",
+            "description": "osacompile is a utility used to compile scripts into executables. It's a component of Open Scripting Architecture (OSA) that Apple uses for its scripting languages, like AppleScript and JavaScript for Automation (JXA). osacompile accepts AppleScript code as input and produces a compiled script file, which can be either a script file (.scpt), an app (.app), a droplet, or a script bundle.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/osacompile/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--22412bb3-62ab-577c-a4f3-335000f305ac",
+            "created": "2023-04-19T00:00:00.000Z",
+            "modified": "2023-04-19T00:00:00.000Z",
+            "name": "osascript",
+            "description": "The osascript binary is a command-line utility included in macOS that allows users to run AppleScript and Open Scripting Architecture (OSA) scripts or commands. AppleScript is a scripting language that is designed for power users to automate various tasks, application actions, and to interact with the operating system.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/osascript/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--0a77b7d4-9ae1-5b6b-9037-19cfc3c33811",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "pbcopy",
+            "description": "The pbcopy binary reads standard input and places it on a macOS pasteboard, defaulting to the general pasteboard when none is specified. Input is stored as plain text unless it begins with an Encapsulated PostScript or Rich Text Format header, in which case it is stored as that type. It is the write counterpart to pbpaste and is intended for scripting and piping clipboard content between commands. The same primitive lets an attacker who already has code execution alter what a victim later pastes. Because the pasteboard is the trusted hand-off point between what a user copies and what they submit, overwriting it turns a normal paste into an attacker-controlled action, and clearing it can remove sensitive data before it is captured.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/pbcopy/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--d4d82683-5a88-5644-995a-cfe04ffad6e0",
+            "created": "2023-04-11T00:00:00.000Z",
+            "modified": "2023-04-11T00:00:00.000Z",
+            "name": "pbpaste",
+            "description": "Retrieves the contents of the clipboard (a.k.a. pasteboard) and writes them to the standard output (stdout). The utility is often used for creating new files with the clipboard content or for piping clipboard contents to other commands. It can also be used in shell scripts that may require clipboard content as input.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/pbpaste/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--d4a8ad03-ea96-5cf7-81ec-273700111e34",
+            "created": "2025-09-08T00:00:00.000Z",
+            "modified": "2025-09-08T00:00:00.000Z",
+            "name": "pkill",
+            "description": "pkill is a Unix utility available on macOS that sends signals to processes matching a given name or pattern. While intended for legitimate process management, threat actors can abuse pkill to terminate security tools, monitoring daemons, or user applications for defense evasion. It's particularly valuable to attackers as a Living Off the Land technique that avoids bringing custom binaries onto the system.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/pkill/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--736f987e-176d-5c7f-a73e-33e878c168dd",
+            "created": "2026-11-07T00:00:00.000Z",
+            "modified": "2026-11-07T00:00:00.000Z",
+            "name": "pluginkit",
+            "description": "pluginkit manages the PlugInKit subsystem for the current user, which tracks app extensions such as Finder Sync, Quick Look, Share, and Safari web extensions. It can query the plug-in database, explicitly register extensions from arbitrary paths, and set the user election that controls whether an extension is used. Because it operates on the current user's database, no root access is required. Attackers can register and enable a malicious Finder Sync extension so that it is automatically launched by the system, enumerate installed extensions, and disable extensions belonging to security or data loss prevention products.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/pluginkit/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--aea8c0ac-7a3e-51a8-b255-32289bbc9a30",
+            "created": "2023-05-07T00:00:00.000Z",
+            "modified": "2023-05-07T00:00:00.000Z",
+            "name": "plutil",
+            "description": "plutil is a command-line utility used for managing property list (.plist) files. These files are commonly used by macOS to store a app settings and other configuration info. The utility allows users to check the validity of plist files `plutil -lint`, convert plist files between XML and binary formats (plutil -convert), and add, modify or remove plist key value pairs.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/plutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--cae6fd88-93f3-557b-aac0-26d81f878305",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "pmset",
+            "description": "pmset manipulates system power management settings such as idle sleep timers, wake-on-network behavior, hibernation, and scheduled sleep/wake/power-on events. Reading settings and event history is unprivileged; modifying any setting requires root. All changes are persisted per-system (not per-user) in property lists under /Library/Preferences/SystemConfiguration/ (com.apple.PowerManagement.plist for settings, com.apple.AutoWake.plist for scheduled events), so they survive reboots without a launchd job or login item.\nIt is attractive to an attacker for two reasons. First, its scheduled \"wake\" and \"power on\" events and its keep-awake settings let an operator guarantee that a laptop that would otherwise be asleep or shut down is running and reachable at a chosen time, giving a predictable window for command and control that lives outside the launchd/cron locations defenders normally inspect. Second, the read side (pmset -g log and -g assertions) exposes a detailed sleep/wake timeline and the processes currently holding the machine awake, which is a reliable proxy for whether a human is actively using the host.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/pmset/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--8f6e2e24-0f08-5bcc-bf71-a2d7a164eecf",
+            "created": "2023-05-16T00:00:00.000Z",
+            "modified": "2023-05-16T00:00:00.000Z",
+            "name": "profiles",
+            "description": "Profiles on macOS are responsible for managing different types of profiles including configuration, provisioning, bootstraptoken, or enrollment. However, starting from macOS 11.0, this tool cannot be used for installing configuration profiles.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/profiles/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--12c71fb3-f1e2-577d-8d1a-314ee94b32b2",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "pwpolicy",
+            "description": "pwpolicy is the Directory Services password administration tool. It reads and writes the account policy dictionaries governing lockout, expiry, and password complexity, and can also set a user's password, disable and re-enable an account, and report which password hash formats are stored on disk. Reading policy before a guessing attempt reveals the lockout threshold and complexity floor; clearing or rewriting it after a compromise strips the controls that would age out or trip up a planted account. pwpolicy is a signed Apple binary on every macOS install, so running it adds no new file. The legacy -getpolicy, -setpolicy, -getglobalpolicy, and -setglobalpolicy commands are marked DEPRECATED in the man page in favour of the account policy commands.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/pwpolicy/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--109c71ce-ea04-5029-80ba-e4e507f5e1be",
+            "created": "2023-05-20T00:00:00.000Z",
+            "modified": "2023-05-20T00:00:00.000Z",
+            "name": "safaridriver",
+            "description": "safaridriver is a tool that is used to enable Selenium testing via the macOS WebDriver protocol. Once enabled, the WebDriver API could be abused by attackers to communicate with external servers for command and control or exfiltration purposes.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/safaridriver/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--5071f116-cd2d-5cbe-ae08-8b6b80c21a70",
+            "created": "2023-11-17T00:00:00.000Z",
+            "modified": "2023-11-17T00:00:00.000Z",
+            "name": "say",
+            "description": "This tool uses the Speech Synthesis manager to convert input text to audible speech and either play it through the sound output device chosen in System Preferences or save it to an AIFF file.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/say/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--50151d64-0319-5f5b-95d6-cda063703592",
+            "created": "2023-04-27T00:00:00.000Z",
+            "modified": "2023-04-27T00:00:00.000Z",
+            "name": "screencapture",
+            "description": "A tools that allows users to take screenshots of their desktop or specific app windows. The tool can be used by malicious actors to collect sensitive information from the targeted system.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/screencapture/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--c5e53c27-f0e1-58f3-875a-870da4d99467",
+            "created": "2023-06-21T00:00:00.000Z",
+            "modified": "2023-06-21T00:00:00.000Z",
+            "name": "scutil",
+            "description": "scutil provides a command line interface to the dynamic store data maintained by configd. Interaction with this data (using the SystemConfiguration.framework SCDynamicStore APIs) is handled with a set of commands read from standard input.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/scutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--6f6afdb2-1293-5a75-a675-c024c8a00b05",
+            "created": "2023-04-24T00:00:00.000Z",
+            "modified": "2023-04-24T00:00:00.000Z",
+            "name": "security",
+            "description": "security is a command-line utility included in macOS that allows users to interact with the Keychain app. Keychains allow users to manager passwords and credentials for many services and features, including Wi-Fi and website passwords, secure notes, certificates, and Kerberos.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/security/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--f7273a55-f4ab-5d6f-97ec-645235ed8d0e",
+            "created": "2023-09-12T00:00:00.000Z",
+            "modified": "2023-09-12T00:00:00.000Z",
+            "name": "sfltool",
+            "description": "sfltool allows interactions with the Shared File List framework, which can be used to modify application recent documents, favorites, and more.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/sfltool/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--9ef83da6-e9ba-5292-b73e-978328f2dbfd",
+            "created": "2026-03-24T00:00:00.000Z",
+            "modified": "2026-03-24T00:00:00.000Z",
+            "name": "sharing",
+            "description": "sharing (/usr/sbin/sharing) is a macOS command-line utility for creating and managing network file sharing points. It can add, remove, and list shared directories for SMB, AFP, and FTP protocols. In a lateral movement context, an attacker with SSH access to a target can use sharing to create an SMB share on the target, then mount that share from an attacker-controlled machine to transfer files directly to the target's filesystem without additional tooling.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/sharing/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--c141fd7a-4858-50a1-ac4f-888b64263859",
+            "created": "2026-11-07T00:00:00.000Z",
+            "modified": "2026-11-07T00:00:00.000Z",
+            "name": "shortcuts",
+            "description": "shortcuts is the command-line interface to the Shortcuts app introduced in macOS Monterey. It can list the current user's shortcuts, run a shortcut by name or identifier with file input and output, and sign shortcut files for sharing. Shortcuts can contain scripting actions such as \"Run Shell Script\", \"Run AppleScript\", and \"Run JavaScript for Automation\", as well as actions that read files and send data to remote URLs. An attacker can use the shortcuts binary to proxy execution of these actions through an Apple-signed process, enumerate a user's existing automations, and prepare signed shortcut files for delivery to victims. Scripting actions only run when \"Allow Running Scripts\" is enabled in the Shortcuts Advanced settings.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/shortcuts/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--77856144-7232-55c9-a73b-1fead49bb221",
+            "created": "2026-03-24T00:00:00.000Z",
+            "modified": "2026-03-24T00:00:00.000Z",
+            "name": "snmptrap",
+            "description": "macOS ships with the net-snmp toolkit, which includes snmptrap (/usr/bin/snmptrap) for sending SNMP trap notifications and snmptrapd (/usr/sbin/snmptrapd) for receiving them. SNMP traps are unsolicited UDP notifications sent from an agent to a management station on port 162. The trap payload can carry arbitrary string data under custom OIDs in the private enterprise namespace. This mechanism can be repurposed as a covert file transfer channel by base64-encoding file contents, splitting them into fixed-size chunks, and transmitting each chunk as a trap payload. A trap handler on the receiving end reassembles and decodes the file. The transfer blends into SNMP management traffic and uses a protocol that many detection pipelines do not inspect.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/snmptrap/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--a701bae7-f73e-5399-bc78-115b406e19ce",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "socketfilterfw",
+            "description": "socketfilterfw is the command-line control for the macOS Application Layer Firewall (ALF), the built-in firewall that filters inbound network connections on a per-application basis. It lives in its own libexec subdirectory rather than a standard bin path and is normally used by administrators and MDM tooling to turn the firewall on or off, toggle stealth and block-all modes, and allow or block individual applications. Every one of these operations is a single root command with no GUI interaction. An attacker who already has root can use it to weaken the host's inbound network defenses by disabling the firewall, or by pre-authorizing a planted listener so an inbound bind shell or command-and-control implant accepts connections without ever raising the \"allow incoming connections?\" prompt. The ALF only governs inbound traffic, so socketfilterfw does not help hide outbound beacons.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/socketfilterfw/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--1dec2326-112e-552d-9086-8697eae2b6ec",
+            "created": "2023-04-25T00:00:00.000Z",
+            "modified": "2023-04-25T00:00:00.000Z",
+            "name": "softwareupdate",
+            "description": "A command-line utility for running software updates.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/softwareupdate/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--b8cba12f-9f01-5303-a4f0-d7c34c3bb70c",
+            "created": "2023-05-23T00:00:00.000Z",
+            "modified": "2023-05-23T00:00:00.000Z",
             "name": "spctl",
-            "description": "A full length description of the binary goes here.",
+            "description": "Manage the security assessment policy subsystem, Gatekeeper settings, and control which apps are allowed to run on the system.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -1045,11 +1305,11 @@
         {
             "type": "tool",
             "spec_version": "2.1",
-            "id": "tool--5e5b8efa-9258-4cbd-80bf-605fab233d2d",
-            "created": "2023-05-14T00:00:00.000Z",
-            "modified": "2024-11-22T22:57:28.411262Z",
-            "name": "csrutil",
-            "description": "Used to enable/disable SIP, configure netboot and authenticated-root settings",
+            "id": "tool--3e8f4853-d6ed-5173-8751-9b95a45a45f6",
+            "created": "2023-05-23T00:00:00.000Z",
+            "modified": "2023-05-23T00:00:00.000Z",
+            "name": "sqlite3",
+            "description": "sqlite is a command-line utility that allows users to query and manage sqlite databases. Many components of macOS and apps used sqlite to store data. Attackers can leverage this tool to discover sensitive data.",
             "labels": [
                 "living-off-the-land",
                 "loobins"
@@ -1058,7 +1318,327 @@
                 {
                     "source_name": "LOOBins",
                     "description": "Living off the Orchard: macOS binaries.",
-                    "url": "https://www.loobins.io/binaries/csrutil/"
+                    "url": "https://www.loobins.io/binaries/sqlite3/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--c55899bd-75ee-5bde-aa46-8a2906fb9ae5",
+            "created": "2023-05-22T00:00:00.000Z",
+            "modified": "2023-05-22T00:00:00.000Z",
+            "name": "ssh-keygen",
+            "description": "ssh-keygen is a tool for creating new authentication key pairs for SSH (Secure Shell). ssh-keygen holds the \"com.apple.security.cs.disable-library-validation\" entitlement and is capable of loading arbitrary libraries without requiring signed code.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/ssh-keygen/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--e297dd44-1e00-57e4-b771-6beb4322e27a",
+            "created": "2024-07-15T00:00:00.000Z",
+            "modified": "2024-07-15T00:00:00.000Z",
+            "name": "streamzip",
+            "description": "streamzip is a system utility that can be utilized to compress data from \"stdin\" and write the data directly to \"stdout\", no temporary files are created. The tool can be used by malicious actors to collect and exfiltrate sensitive data without leaving staged data archive artifacts on disk.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/streamzip/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--28e3cc05-8ae0-501c-b3f5-f2df6297701f",
+            "created": "2023-09-11T00:00:00.000Z",
+            "modified": "2023-09-11T00:00:00.000Z",
+            "name": "sw_vers",
+            "description": "sw_vers prints macOS version information, including the exact macOS version number.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/sw_vers/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--f3c722be-6732-5b7c-b9b2-883493566e8c",
+            "created": "2023-12-23T00:00:00.000Z",
+            "modified": "2023-12-23T00:00:00.000Z",
+            "name": "swift",
+            "description": "The swift command is an interactive environment (REPL) for Swift.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/swift/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--c9632b2a-c7dc-5d49-a955-a2f79faa23d7",
+            "created": "2024-11-19T00:00:00.000Z",
+            "modified": "2024-11-19T00:00:00.000Z",
+            "name": "sysadminctl",
+            "description": "sysadminctl can administer system user accounts. sysadminctl can be used to change user passwords, create new \nusers (including automatically provisioning the user home folder) or to check the status of a user's SecureToken.\n",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/sysadminctl/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--d65955f7-f399-50a2-9f97-5b881f0966e8",
+            "created": "2023-04-20T00:00:00.000Z",
+            "modified": "2023-04-20T00:00:00.000Z",
+            "name": "sysctl",
+            "description": "Gets the macOS hardware information, which can be used to determine whether the target macOS host is running on a physical or virtual machine.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/sysctl/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--2e98b48c-b635-5aa0-99ae-4fe410907f54",
+            "created": "2023-07-12T00:00:00.000Z",
+            "modified": "2023-07-12T00:00:00.000Z",
+            "name": "system_profiler",
+            "description": "system_profiler reports on the hardware and software configuration of the system. It can generate plain text reports or XML reports which can be opened with System Information.app",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/system_profiler/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--6da8be58-3a8c-5be5-89f3-3351062ea1c0",
+            "created": "2026-11-07T00:00:00.000Z",
+            "modified": "2026-11-07T00:00:00.000Z",
+            "name": "systemextensionsctl",
+            "description": "systemextensionsctl examines and manages system extensions, the user-space replacement for kernel extensions introduced in macOS Catalina. Endpoint security, network extension, and DriverKit components of EDR, DLP, VPN, and content filtering products are installed as system extensions. Any user can run systemextensionsctl list to identify installed security tooling. The uninstall, reset, and developer subcommands can remove security extensions or relax extension loading checks, but currently require System Integrity Protection (SIP) to be disabled, so they are most relevant after an attacker has disabled SIP or on hosts where SIP is already off.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/systemextensionsctl/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--8cb5e22f-7f1e-5cde-a77a-c8545f8c268c",
+            "created": "2023-08-31T00:00:00.000Z",
+            "modified": "2023-08-31T00:00:00.000Z",
+            "name": "systemsetup",
+            "description": "systemsetup configures certain per-machine settings typically configured in the System Preferences application.\nThe systemsetup command requires at least \"admin\" privileges to run.\n",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/systemsetup/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--1fb5be44-e9f0-5f66-a554-c66ee077102b",
+            "created": "2025-08-03T00:00:00.000Z",
+            "modified": "2025-08-03T00:00:00.000Z",
+            "name": "tccutil",
+            "description": "tccutil is a command-line tool for managing the Transparency, Consent, and Control (TCC) permissions database. It allows users to revoke permissions for applications to access certain system resources, such as the camera, microphone, and location.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/tccutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--3d133455-99fb-56a8-8fb1-9bb1f4fa2505",
+            "created": "2023-05-17T00:00:00.000Z",
+            "modified": "2023-05-17T00:00:00.000Z",
+            "name": "tclsh",
+            "description": "tclsh is a shell-like utility that runs Tcl from standard input or a file. tclsh holds the \"com.apple.security.cs.disable-library-validation\" entitlement and is capable of loading arbitrary plug-ins, framework, and libraries without requiring signed code.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/tclsh/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--ff75379a-2af0-5e4d-93c6-8577a2a743be",
+            "created": "2023-05-05T00:00:00.000Z",
+            "modified": "2023-05-05T00:00:00.000Z",
+            "name": "textutil",
+            "description": "The textutil binary is a command-line utility included in macOS that allows users to manipulate text files of various formats, using the mechanisms provided by the Cocoa text system. Formats include rtf, html, docx and others",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/textutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--7fb3b127-8d15-5cae-b6c0-ba3f00139665",
+            "created": "2026-03-24T00:00:00.000Z",
+            "modified": "2026-03-24T00:00:00.000Z",
+            "name": "tftp",
+            "description": "macOS ships with both a TFTP client (/usr/bin/tftp) and server daemon (/usr/libexec/tftpd). TFTP is a lightweight, unauthenticated file transfer protocol that operates over UDP. The server is inactive by default but can be activated through launchd using the system-provided plist. In a lateral movement context, an attacker with root access can activate the built-in TFTP server to receive file transfers. Without root, tftpd can be started on a non-standard port using a user-created launchd plist, removing the root requirement entirely.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/tftp/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--2ce13bd6-6ec8-5308-bb11-f1383c2f4bd6",
+            "created": "2023-05-01T00:00:00.000Z",
+            "modified": "2023-05-01T00:00:00.000Z",
+            "name": "tmutil",
+            "description": "A tool for managing Time Machine, the native macOS backup utility.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/tmutil/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--33be4285-c6d7-5e6b-9288-a9cc6fcef341",
+            "created": "2026-09-20T00:00:00.000Z",
+            "modified": "2026-09-20T00:00:00.000Z",
+            "name": "trash",
+            "description": "trash is a built-in command-line utility that first appeared in macOS 15 (Sequoia). It takes one or more file or\ndirectory paths and moves each item into the current user's Trash folder (~/.Trash), the same result a user gets by\nchoosing \"Move to Trash\" in the Finder. For an attacker it is an indicator-removal primitive: payloads, staging\ndirectories, and dropped files leave their original paths through a move (a rename on the same volume) rather than an\nunlink(2), so file-deletion telemetry and rules keyed on rm, unlink, or secure-erase tools such as srm or shred do not\nobserve the activity. It is macOS-specific, relying on the user Trash folder semantics, and has no GTFOBins entry. Its\nevasion value is limited: trashed items stay fully recoverable in ~/.Trash until the Trash is emptied, and trash has no\nflag to empty the Trash, so it conceals a removal from deletion-focused detection without destroying the data.\n",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/trash/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
+            "id": "tool--cff46cc2-ffba-59b7-b190-34759a4889a9",
+            "created": "2023-04-20T00:00:00.000Z",
+            "modified": "2023-04-20T00:00:00.000Z",
+            "name": "xattr",
+            "description": "The xattr command can be used to display, modify or remove the extended attributes of one or more files, including directories and symbolic links.  Extended attributes are arbitrary metadata stored with a file, but separate from the filesystem attributes (such as modification time or file size).  The metadata is often a null-terminated UTF-8 string, but can also be arbitrary binary data.  xattr can be used to bypass Gatekeeper.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/xattr/"
                 }
             ]
         }

@@ -1,5 +1,6 @@
 """Model that represents a LOOBin and its various components"""
 
+import uuid
 from datetime import date, datetime, time, timezone
 from typing import Annotated, List, Literal, Optional
 
@@ -165,12 +166,19 @@ class LOOBin(BaseModel):
             - aliases (list of str)
             - kill_chain_phases (list of kill-chain-phase)
         """
+        timestamp = (
+            datetime.combine(self.created, time(0, 0, 0), timezone.utc)
+            .isoformat(timespec="milliseconds")
+            .replace("+00:00", "Z")
+        )
         return Tool(
+            # Deterministic IDs and timestamps keep regenerated bundles
+            # byte-identical when the corpus has not changed.
+            id=f"tool--{uuid.uuid5(uuid.NAMESPACE_URL, f'https://loobins.io/binaries/{self.name}/')}",
             name=self.name,
             description=self.full_description,
-            created=datetime.combine(self.created, time(0, 0, 0), timezone.utc)
-            .isoformat(timespec="milliseconds")
-            .replace("+00:00", "Z"),
+            created=timestamp,
+            modified=timestamp,
             labels=["living-off-the-land", "loobins"],
             external_references=[
                 {
@@ -194,4 +202,11 @@ class LOOBinsGroup(RootModel):
     root: List[LOOBin] = Field(title="LOOBins", description="A list of LOOBins")
 
     def to_stix_bundle(self) -> Bundle:
-        return Bundle(objects=[loobin.to_stix() for loobin in self.root])
+        # Sort by name and use a fixed bundle ID so regenerating the bundle
+        # from an unchanged corpus produces an identical file.
+        return Bundle(
+            id=f"bundle--{uuid.uuid5(uuid.NAMESPACE_URL, 'https://loobins.io/stix-bundle')}",
+            objects=[
+                loobin.to_stix() for loobin in sorted(self.root, key=lambda l: l.name)
+            ],
+        )

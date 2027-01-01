@@ -105,6 +105,7 @@ Each LOOBin must follow the schema defined in `/docs/schema.md`:
 
 - **CI/CD**: `.github/workflows/validate_loobins.yml` validates changed YAML files on PRs (uses `pip install pyloobins` from PyPI, not local source)
 - **Auto-release**: `.github/workflows/auto-release.yml` nightly (06:00 UTC, or manual `workflow_dispatch` with optional `force`) — skips if nothing in `LOOBins/`, `src/`, or `pyproject.toml` changed since the tag matching the current version; otherwise runs tox via uv, bumps patch version, builds with `uv build`, publishes to PyPI with `uv publish`, creates GitHub release, commits version bump with `[skip ci]`
+- **STIX refresh**: `.github/workflows/update-stix.yml` regenerates the committed `src/loobins_stix.json` on pushes to `main` touching `LOOBins/**` or `src/pyloobins/**`, plus a daily 07:00 UTC schedule and manual `workflow_dispatch`. Export is deterministic (UUIDv5 IDs from the LOOBin URL, `modified` = `created`, objects sorted by name), so it commits only when the bundle actually changes, using `PAT_TOKEN` like auto-release.
 - **Pre-commit hooks**: `check-yaml`, `check-toml`, `end-of-file-fixer`, `mixed-line-ending`, `black`, `isort --profile black` (note: pylint is not a pre-commit hook, run it separately)
 - **Schema validation**: Pydantic models ensure YAML files match schema
 - **VS Code integration**: SchemaStore provides YAML validation in VS Code (requires YAML extension)
