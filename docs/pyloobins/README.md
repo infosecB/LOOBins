@@ -24,8 +24,11 @@ Options:
 
 Commands:
   create       Create a YAML template file for a new LOOBin.
+  export-json  Export all LOOBins as a JSON array file.
   export-stix  Export the LOOBins STIX bundle file.
-  get          Get a LOOBin object.
+  get          Get a LOOBin object (name matching is case-insensitive).
+  list         List the names of all LOOBins (sorted alphabetically).
+  search       Search LOOBins by tactic, tag, and/or technique.
   validate     Validate a LOOBin YAML file.
 ```
 
