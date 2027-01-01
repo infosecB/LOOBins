@@ -87,13 +87,13 @@ Each LOOBin must follow the schema defined in `/docs/schema.md`:
    - STIX2 integration for exporting threat intelligence data
 
 2. **Utilities** (`src/pyloobins/util.py`):
-   - `get_loobins(path="")`: Loads LOOBins from YAML files (searches parent directories if no path)
+   - `get_loobins(path="")`: Loads LOOBins from YAML files (searches parent directories if no path); raises `FileNotFoundError`/`LOOBinLoadError` instead of silently skipping bad files
    - `validate_loobin(yml_path)`: Validates YAML against schema
    - `make_template(name)`: Creates template LOOBin object
    - `normalize_file_name(title)`: Converts binary name to lowercase with underscores
 
 3. **CLI** (`src/pyloobins/cli.py`):
-   - Click-based command interface with commands: `validate`, `create`, `get`, `export-stix`
+   - Click-based command interface with commands: `validate`, `create` (`--force` to overwrite), `get` (case-insensitive), `list`, `search` (`--tactic`/`--tag`/`--technique`), `export-json`, `export-stix`
 
 ### Data Flow
 
@@ -112,10 +112,10 @@ Each LOOBin must follow the schema defined in `/docs/schema.md`:
 
 ## Gotchas
 
-- **`create --path` requires a trailing slash**: The CLI concatenates path and filename directly (`f"{file_path}{file_name}.yml"`), so use `LOOBins/` not `LOOBins`
+- **`create` refuses to overwrite**: Re-running `create` for an existing file exits 1 unless `--force` is passed.
 - **`export-stix --path` is output-only**: The `--path` flag controls where the STIX JSON file is written; input LOOBins are always loaded via auto-discovery (`get_loobins()` with no args)
 - **Detection URLs can be `"N/A"`**: The `loobin.md.j2` template handles `"N/A"` as a sentinel value, rendering detections without a link
-- **`polyfactory` is a production dependency**: Listed under `[project.dependencies]` but only used in tests (`tests/test_data.py`)
+- **`polyfactory` is a dev dependency**: Listed under `[dependency-groups] dev` (and in the tox testenv deps) and only used in tests (`tests/test_data.py`)
 - **`uv.lock` is not committed**: Gitignored per library convention — dependency resolution happens at install time
 
 ## Contributing Guidelines
