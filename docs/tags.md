@@ -195,6 +195,8 @@ CVE identifiers (lowercase) for vulnerabilities the use case exploits.
 
 | Tag | Description |
 |-----|-------------|
+| `cve-2021-30892` | CVE-2021-30892 (Shrootless, SIP bypass through system_installd) |
+| `cve-2023-38609` | CVE-2023-38609 (SIP bypass through an environment variable passed to installer) |
 | `cve-2023-42931` | CVE-2023-42931 (diskutil noowners privilege escalation) |
 
 ### Binary Option

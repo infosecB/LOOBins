@@ -1,0 +1,76 @@
+name: installer
+author: Brendan Chamberlain (@infosecB)
+short_description: Install macOS packages (.pkg) from the command line.
+full_description: installer is the command-line counterpart to Installer.app. It installs a .pkg with no windows or prompts beyond the root privileges it requires. A package can carry preinstall and postinstall scripts, and macOS runs them as root, so installing a package is also a way to run code. The scripts are started by installd (through package_script_service) or, for Apple-signed packages installed to the live volume, by system_installd, which is exempt from System Integrity Protection (SIP). Malicious packages are common on macOS, usually opened by the victim in Installer.app. No public report of malware calling this command was found when the entry was written.
+created: 2027-01-02
+example_use_cases:
+  - name: Silently install a package and run its scripts as root
+    description: Installs a package to the boot volume without opening Installer.app. Any preinstall and postinstall scripts inside it run as root, so a package with no files in it can still run a payload or install a LaunchDaemon. AppleJeus used a postinstall script to install a hidden plist as a LaunchDaemon, though from a package the victim opened rather than through this command.
+    code: sudo installer -pkg /tmp/<PACKAGE>.pkg -target /
+    tactics:
+      - Execution
+      - Persistence
+    techniques:
+      - T1059.004
+      - T1546.016
+    tags:
+      - oneliner
+      - requires-root
+      - payload-execution
+      - software-deployment
+  - name: Install a package signed with an untrusted certificate
+    description: By default installer refuses a package whose signing certificate is untrusted or expired. The -allowUntrusted flag overrides that check, so a package signed with a self-signed or expired certificate installs anyway. This use comes from the man page, not from an observed attack. Administrators also use the flag for older or internally signed packages.
+    code: sudo installer -allowUntrusted -pkg /tmp/<PACKAGE>.pkg -target /
+    tactics:
+      - Execution
+      - Defense Impairment
+    techniques:
+      - T1059.004
+      - T1553
+    tags:
+      - oneliner
+      - requires-root
+      - certificate
+      - evasion
+  - name: Bypass SIP through the scripts in an Apple-signed package
+    description: system_installd holds the com.apple.rootless.install.heritable entitlement, so scripts it starts from an Apple-signed package can write to SIP-protected locations. In Microsoft's Shrootless proof of concept (CVE-2021-30892), an attacker who already has root plants a malicious /etc/zshenv and then uses installer to install an Apple-signed package that has a postinstall script. zsh reads /etc/zshenv when it starts, so the attacker's commands inherit the SIP exemption. Apple fixed this on October 26, 2021. CVE-2023-38609, fixed in macOS 13.5, reached the same result by calling installer with a malicious environment variable that an Apple-signed package's script trusted. Both were published as research. The command below shows only the install step and has no effect on SIP on a patched system.
+    code: sudo installer -pkg <APPLE_SIGNED_PACKAGE>.pkg -target /
+    tactics:
+      - Privilege Escalation
+    techniques:
+      - T1068
+    tags:
+      - requires-root
+      - zsh
+      - cve-2021-30892
+      - cve-2023-38609
+paths:
+  - /usr/sbin/installer
+detections:
+  - name: "Elastic: Suspicious Installer Package Spawns Network Event - a shell, Python, osascript, tclsh, curl or nscurl started by installer or package_script_service that then makes a network connection"
+    url: https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/execution_installer_package_spawned_network_event
+  - name: "Elastic: Suspicious File Creation via Pkg Install Script - a preinstall or postinstall script that copies or moves an executable or script into a commonly abused directory"
+    url: https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/persistence_suspicious_file_creation_via_pkg_install_script
+  - name: "Sigma: Suspicious Installer Package Child Process"
+    url: https://detection.fyi/sigmahq/sigma/macos/process_creation/proc_creation_macos_installer_susp_child_process/
+  - name: "Command line argument detection: installer executed with -allowUntrusted, or with a -pkg path in /tmp, /var/folders, /Users/Shared or ~/Downloads, by a parent process that isn't an MDM agent or software deployment tool"
+    url: N/A
+  - name: "File monitoring: creation or modification of /etc/zshenv, especially shortly before installer runs"
+    url: N/A
+  - name: "Log review: installs are recorded in /var/log/install.log, including those started from the command line"
+    url: N/A
+resources:
+  - name: "installer man page"
+    url: https://keith.github.io/xcode-man-pages/installer.8.html
+  - name: "Microsoft: Shrootless, a macOS vulnerability that could bypass System Integrity Protection (CVE-2021-30892)"
+    url: https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/
+  - name: "L3Harris: Breaking SIP with Apple-signed Packages (CVE-2023-38609)"
+    url: https://www.l3harris.com/newsroom/editorial/2024/03/breaking-sip-apple-signed-packages
+  - name: "Tony Lambert: The Wild World of macOS Installers (Objective by the Sea v4)"
+    url: https://objectivebythesea.org/v4/talks/OBTS_v4_tLambert.pdf
+  - name: "MITRE ATT&CK T1546.016 Event Triggered Execution: Installer Packages"
+    url: https://attack.mitre.org/techniques/T1546/016
+  - name: "MITRE ATT&CK DET0330: Detection Strategy for Event Triggered Execution via Installer Packages"
+    url: https://attack.mitre.org/detectionstrategies/DET0330
+acknowledgements:
+  - Jonathan Bar Or (@yo_yo_yo_jbo) - suggested this entry and published the Shrootless research
