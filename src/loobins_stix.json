@@ -445,6 +445,26 @@
         {
             "type": "tool",
             "spec_version": "2.1",
+            "id": "tool--a5f898a6-98d6-5198-b98e-169255bbc5b1",
+            "created": "2027-01-02T00:00:00.000Z",
+            "modified": "2027-01-02T00:00:00.000Z",
+            "name": "installer",
+            "description": "installer is the command-line counterpart to Installer.app. It installs a .pkg with no windows or prompts beyond the root privileges it requires. A package can carry preinstall and postinstall scripts, and macOS runs them as root, so installing a package is also a way to run code. The scripts are started by installd (through package_script_service) or, for Apple-signed packages installed to the live volume, by system_installd, which is exempt from System Integrity Protection (SIP). Malicious packages are common on macOS, usually opened by the victim in Installer.app. No public report of malware calling this command was found when the entry was written.",
+            "labels": [
+                "living-off-the-land",
+                "loobins"
+            ],
+            "external_references": [
+                {
+                    "source_name": "LOOBins",
+                    "description": "Living off the Orchard: macOS binaries.",
+                    "url": "https://www.loobins.io/binaries/installer/"
+                }
+            ]
+        },
+        {
+            "type": "tool",
+            "spec_version": "2.1",
             "id": "tool--bf2fea53-dede-5003-b804-44a18fe15e21",
             "created": "2023-04-20T00:00:00.000Z",
             "modified": "2023-04-20T00:00:00.000Z",
